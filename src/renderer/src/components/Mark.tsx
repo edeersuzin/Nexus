@@ -12,7 +12,7 @@ export function Mark({ height, fraction = 1, className }: { height: number; frac
       </clipPath>
       <path d={PATH} fill="var(--surface-2)" />
       <g clipPath={`url(#${id})`}>
-        <rect className="mark__fill" width="44" height="44" fill="var(--accent)" style={{ transform: `translateY(${(1 - fraction) * 44}px)` }} />
+        <rect className="mark__fill" width="57" height="44" fill="var(--accent)" style={{ transform: `translateY(${(1 - fraction) * 44}px)` }} />
       </g>
     </svg>
   )
