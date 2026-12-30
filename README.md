@@ -12,7 +12,7 @@ O objetivo é manter a experiência e os recursos do projeto-base:
 - Backup, restauração e importação de saves.
 - Perfis gráficos compartilháveis entre ports.
 - Interface em inglês e português brasileiro.
-- Atualização automática do próprio launcher (fica desativada até configurar o repositório de releases do NEXUS).
+- Atualização automática do próprio launcher pelas Releases do repositório NEXUS (requer que o repositório seja público).
 
 > O launcher não hospeda, armazena nem distribui arquivos do jogo. Os links e arquivos são obtidos das fontes configuradas pelo usuário; o uso e os direitos de download são responsabilidade do usuário.
 
@@ -51,7 +51,7 @@ A lista de providers fica em `resources/providers/providers.json`. As instruçõ
 
 ## Atualizações do NEXUS
 
-Antes de publicar uma versão, substitua `SEU-USUARIO/NEXUS` em `src/main/self-update/plan.ts` com o repositório GitHub do NEXUS. Até isso ser feito, o app não consulta nem baixa releases do repositório original do Ignite.
+O atualizador consulta as Releases de `edeersuzin/Nexus`, configurado em `src/main/self-update/plan.ts`. **Atenção:** o repositório está privado neste momento; o atualizador atual não possui autenticação para acessar Releases privadas. Para distribuir atualizações automáticas, torne o repositório público ou implemente autenticação segura antes de publicar a versão.
 
 ## Créditos e origem
 
