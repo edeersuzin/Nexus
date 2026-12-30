@@ -252,7 +252,7 @@ body {
 .subtitulo { max-width: 680px; color: #c9c1d2; }
 .run__top {
   display: grid;
-  grid-template-columns: 176px minmax(0,1fr) 248px;
+  grid-template-columns: 228px minmax(0,1fr) 248px;
   align-items: center;
   gap: 30px;
   padding: 28px 34px;
@@ -388,7 +388,7 @@ body {
 @media (max-width: 1050px) {
   .game__page { padding: 20px 28px 30px; }
   .run__top { grid-template-columns: 132px minmax(0,1fr); }
-  .run__top > svg { width: 132px; height: 132px; }
+  .run__top > svg { width: 132px; height: 102px; }
   .run__actions { grid-column: 2; flex-direction: row; width: auto; }
   .run__actions .cta { flex: 1; }
   .catalogo { grid-template-columns: 270px minmax(0,1fr); }
@@ -400,7 +400,7 @@ body {
   .start__top { padding: 22px; }
   .start__top > svg { width: 96px; height: 96px; margin: 0; }
   .run__top { grid-template-columns: 84px minmax(0,1fr); gap: 16px; padding: 20px; }
-  .run__top > svg { width: 84px; height: 84px; }
+  .run__top > svg { width: 84px; height: 65px; }
   .run__actions { grid-column: 1 / -1; }
   .run__cards { flex-direction: column; }
   .picks__grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
