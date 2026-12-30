@@ -23,7 +23,7 @@ execFileSync(join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe'
 const sha = createHash('sha256').update(readFileSync(zip)).digest('hex')
 
 // pasta "instalada" do launcher (a que será atualizada)
-const target = join(root, 'Ignite')
+const target = join(root, 'NEXUS')
 mkdirSync(join(target, 'data'), { recursive: true })
 writeFileSync(join(target, 'NEXUS.exe'), 'exe 0.1.0')
 writeFileSync(join(target, 'data', 'launcher-state.json'), '{"fica":true}')
