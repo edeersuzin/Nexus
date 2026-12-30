@@ -106,11 +106,11 @@ export class SelfUpdater {
       changelogs: this.updatedFrom
         ? this.releases
             .filter((r) => {
-              const v = r.tag.replace(/^v/i, '')
+              const v = r.tag.replace(/^v\.?/i, '')
               return compareVersions(v, this.updatedFrom!) > 0 && compareVersions(v, this.current) <= 0 && !!r.notes.trim()
             })
             .sort((a, b) => compareVersions(a.tag, b.tag))
-            .map((r) => ({ version: r.tag.replace(/^v/i, ''), notes: r.notes }))
+            .map((r) => ({ version: r.tag.replace(/^v\.?/i, ''), notes: r.notes }))
         : [],
       auto: this.enabled && this.startup
     }
