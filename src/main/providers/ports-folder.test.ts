@@ -9,7 +9,7 @@ vi.mock('electron', () => ({
   app: {
     isPackaged: false,
     getPath: (name: string) => (name === 'home' ? paths.root : paths.userData),
-    getAppPath: () => process.cwd()
+    getAppPath: () => paths.root || process.cwd()
   },
   net: { fetch: () => Promise.reject(new Error('offline in tests')) },
   screen: { getAllDisplays: () => [], getPrimaryDisplay: () => ({ size: { width: 1920, height: 1080 }, scaleFactor: 1 }) }
@@ -78,6 +78,19 @@ describe('setPortsDir', () => {
     expect(existsSync(join(ports, '.ignite-ports.json'))).toBe(false)
   })
 })
+
+
+  it('reuses the default ports folder when it already contains a recognized port', async () => {
+    const defaultPorts = join(paths.root, 'ports')
+    mkdirSync(join(defaultPorts, 'vodka'), { recursive: true })
+    writeFileSync(join(defaultPorts, 'vodka', 'vodka-launcher.exe'), 'MZ')
+    const pm = await makeManager({ portsDir: null, installed: {} })
+    expect(pm.needsPortsDir).toBe(false)
+    expect(pm.getState().portsDirChosen).toBe(true)
+    await pm.checkUpdates()
+    expect(JSON.parse(readFileSync(join(paths.userData, 'providers-state.json'), 'utf8')).portsDir).toBe(defaultPorts)
+    expect(vodka(pm)).not.toBeNull()
+  })
 
 describe('checkUpdates', () => {
   it('takes in unrecorded ports of the current folder and keeps the recorded ones', async () => {
