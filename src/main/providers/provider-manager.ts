@@ -1195,7 +1195,9 @@ export class ProviderManager {
       releases = this.usableReleases(c)
     }
     if (this.tasks.has(id)) return
-    // VODKA Continued instala a Beta mais recente mesmo quando o filtro global está desligado.\n    const includePrerelease = this.persisted.showPrerelease || c.id === 'vodka-continued'\n    const release = tag ? releases.find((r) => r.tag === tag) : latestRelease(releases, includePrerelease)
+    // VODKA Continued instala a Beta mais recente mesmo quando o filtro global está desligado.
+    const includePrerelease = this.persisted.showPrerelease || c.id === 'vodka-continued'
+    const release = tag ? releases.find((r) => r.tag === tag) : latestRelease(releases, includePrerelease)
     if (!release) {
       const err = c.sources.map((s) => this.releaseErrors.get(s.key)).find(Boolean)
       throw new Error(err ?? (tag ? t().portsMain.versionNotFound(tag) : t().portsMain.noRelease(c.repo)))
