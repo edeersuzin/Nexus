@@ -35,7 +35,7 @@ export function App(): React.JSX.Element {
             {ports ? <ProvidersPanel state={state} /> : <DownloadView state={state} />}
           </main>
           <SettingsDrawer state={state} />
-          {state.appUpdate.updatedFrom && <ChangelogPopup version={state.appUpdate.current} from={state.appUpdate.updatedFrom} />}
+          {state.appUpdate.updatedFrom && <ChangelogPopup version={state.appUpdate.current} from={state.appUpdate.updatedFrom} changelogs={state.appUpdate.changelogs} />}
           {state.supportPopup && <SupportPopup />}
         </>
       )}
