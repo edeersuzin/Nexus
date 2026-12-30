@@ -1,15 +1,15 @@
-# Publicar uma versão do Edeer Launcher (auto update)
+# Publicar uma versão do NEXUS (auto update)
 
-O Edeer Launcher portable se atualiza sozinho pelas **releases do GitHub** de `SEU-USUARIO/EdeerLauncher`
+O NEXUS portable se atualiza sozinho pelas **releases do GitHub** de `SEU-USUARIO/NEXUS`
 (constante `UPDATE_REPO` em `src/main/self-update/plan.ts`).
 
 ## Como funciona para o jogador
 
 1. 8 s depois de abrir (e a cada 6 h com o launcher aberto) ele consulta as releases.
 2. Achou uma versão **estável** (pre-release fica de fora) mais nova que a dele, com o arquivo
-   `EdeerLauncher-<versão>-win-x64.zip`: baixa em `data\update\`, confere o SHA-256 (se a release
+   `NEXUS-<versão>-win-x64.zip`: baixa em `data\update\`, confere o SHA-256 (se a release
    tiver o `.sha256`) e extrai.
-3. Aparece "O Edeer Launcher x.y.z está pronto" no topo, com **Reiniciar e atualizar**. Nos Ajustes há
+3. Aparece "O NEXUS x.y.z está pronto" no topo, com **Reiniciar e atualizar**. Nos Ajustes há
    "Procurar atualização" e "Novidades" (abre a release).
 4. Ao reiniciar (ou ao simplesmente fechar o launcher), um script do PowerShell espera o launcher
    sair, copia os arquivos novos por cima da pasta dele com o `robocopy` e, no "Reiniciar", abre a
@@ -30,12 +30,12 @@ Não atualiza: em `pnpm dev` (só no build), com o launcher numa pasta sem permi
    pnpm release:win
    ```
 
-   Saem `dist\EdeerLauncher-0.2.0-win-x64.zip` e `dist\EdeerLauncher-0.2.0-win-x64.zip.sha256`.
+   Saem `dist\NEXUS-0.2.0-win-x64.zip` e `dist\NEXUS-0.2.0-win-x64.zip.sha256`.
 3. Crie a release com a tag **`v` + a versão** (`v0.2.0`), marcada como estável (não pre-release),
    e anexe **os dois arquivos**:
 
    ```powershell
-   gh release create v0.2.0 dist\EdeerLauncher-0.2.0-win-x64.zip dist\EdeerLauncher-0.2.0-win-x64.zip.sha256 --repo SEU-USUARIO/EdeerLauncher --title "Ignite 0.2.0" --notes "O que mudou..."
+   gh release create v0.2.0 dist\NEXUS-0.2.0-win-x64.zip dist\NEXUS-0.2.0-win-x64.zip.sha256 --repo SEU-USUARIO/NEXUS --title "NEXUS 0.2.0" --notes "O que mudou..."
    ```
 
 4. Em até 6 h (ou na próxima abertura) os launchers abertos baixam e oferecem a atualização.
@@ -47,8 +47,8 @@ quiser baixa o zip na página da release.
 
 - O repositório (ou ao menos as releases) precisa ser **público**: sem login, o GitHub responde 404
   para repositório privado e o launcher mostra o erro nos Ajustes.
-- O nome do zip precisa seguir `EdeerLauncher-*-win-x64.zip` (já é o `artifactName` do
-  `electron-builder.yml`) e conter o `EdeerLauncher.exe` na raiz.
-- Não mude o `executableName` (`EdeerLauncher`) nem o repositório sem uma versão de transição:
+- O nome do zip precisa seguir `NEXUS-*-win-x64.zip` (já é o `artifactName` do
+  `electron-builder.yml`) e conter o `NEXUS.exe` na raiz.
+- Não mude o `executableName` (`NEXUS`) nem o repositório sem uma versão de transição:
   launchers antigos procuram esse nome nesse lugar.
 - O `install.json` local nunca vai no zip (filtro `!install.json` no `electron-builder.yml`).
