@@ -42,6 +42,28 @@ Its goal is to make everyday tasks easier: monitor downloads, browse versions, k
 | **Automatic updates** | Check for new NEXUS releases and update the launcher while preserving your data. |
 | **Two languages** | Interface available in English and Brazilian Portuguese. |
 
+## ✦ Available ports
+
+The NEXUS catalog is provider-based. The entries below reflect the ports currently configured in `resources/providers/providers.json`. Some entries have separate NVIDIA and AMD builds; NEXUS displays the compatible version for the detected graphics card.
+
+| Port | Graphics cards | Description | Source |
+| --- | --- | --- | --- |
+| **Larp** | NVIDIA and AMD | LarpCity port with Series X and Series S launch options. | [larpcity/larp](https://github.com/larpcity/larp) · [Mirror](https://git.larpcity.xyz/larpcity/larp) |
+| **LarpCity Neo** | NVIDIA and AMD | Experimental C++ edition of LarpCity, with its own folder, cache, and saves, separate from regular Larp. | [larpcity/larpcity-neo](https://github.com/larpcity/larpcity-neo) |
+| **Clancy** | NVIDIA and AMD | Port with its own launcher for graphics, controls, and game-folder configuration. | [ka1qux/clancy-larp](https://github.com/ka1qux/clancy-larp) |
+| **VODKA** | NVIDIA RTX | Larp fork focused on frame rate and VRAM usage, with its own launcher. **Discontinued**; succeeded by VODKA Continued. | [skuza-oss/vodka](https://github.com/skuza-oss/vodka) |
+| **MiniXS** | NVIDIA and AMD | Larp-based runtime optimized for lower RAM and VRAM usage. | [Androtim/MiniXS](https://github.com/Androtim/MiniXS) |
+| **MotherCore** | NVIDIA RTX 20+, AMD RX 6000+, Intel Arc | Native runtime with DXIL translation and hardware ray tracing. Requires a DirectX 12 Ultimate-compatible GPU. | [motherforge/mothercore](https://github.com/motherforge/mothercore) |
+| **VIctory Bogdy** | AMD (NVIDIA experimental) | AMD-focused port with XeSS, FSR, and optional DLSS. Uses its own launcher and V2 runtime. | [ByBogdy/victory-bogdy](https://git.gtahub.st/ByBogdy/victory-bogdy) |
+| **Larp More Better** | NVIDIA and AMD | Larp-based runtime with PS5 Pro, Series X, and Series S profiles, plus DLSS and frame generation on NVIDIA. | [larp-more-better/larp-more-better](https://github.com/larp-more-better/larp-more-better) |
+| **Darner** | NVIDIA GTX 16 / RTX, AMD RX 6000+, Intel Arc | Single-program port with DLSS, FSR, XeSS frame generation, and ray tracing options. | [TrustNo1/Darner](https://git.gtahub.st/TrustNo1/Darner) |
+| **Tequila** | NVIDIA RTX | VODKA-based port focused on image quality and consistent frame pacing. | [recompdev/tequila](https://github.com/recompdev/tequila) |
+| **VODKA Continued** | NVIDIA RTX; AMD RX 6000+ experimental | Continuation of VODKA with reduced memory usage and a new launcher. Shares saves and settings with VODKA. | [ClemEsBot1/vodka-continued](https://git.gtahub.st/ClemEsBot1/vodka-continued) |
+
+Port availability, supported hardware, and release status may change as their respective maintainers publish updates. NEXUS retrieves versions directly from each provider's configured repository; the projects and their files remain the property of their respective authors.
+
+---
+
 ## ✦ Installation
 
 1. Visit the [Releases](https://github.com/edeersuzin/Nexus/releases/latest) page.
