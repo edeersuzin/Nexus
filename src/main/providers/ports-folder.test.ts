@@ -9,11 +9,13 @@ vi.mock('electron', () => ({
   app: {
     isPackaged: false,
     getPath: (name: string) => (name === 'home' ? paths.root : paths.userData),
-    getAppPath: () => paths.root || process.cwd()
+    getAppPath: () => process.cwd()
   },
   net: { fetch: () => Promise.reject(new Error('offline in tests')) },
   screen: { getAllDisplays: () => [], getPrimaryDisplay: () => ({ size: { width: 1920, height: 1080 }, scaleFactor: 1 }) }
 }))
+
+vi.mock('../data-dir', () => ({ launcherDir: () => paths.root }))
 
 const { ProviderManager } = await import('./provider-manager')
 
