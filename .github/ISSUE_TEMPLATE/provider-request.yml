@@ -1,5 +1,5 @@
 name: Provider request
-description: Ask for a port to be added to Ignite
+description: Ask for a port to be added to NEXUS
 title: "Provider: "
 labels: ["provider"]
 body:
@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks! Fill in what you know; a maintainer will write and test the entry.
-        Prefer to do it yourself? See [CONTRIBUTING.md](https://github.com/glkmax/Ignite/blob/main/CONTRIBUTING.md) and [docs/PROVIDERS.md](https://github.com/glkmax/Ignite/blob/main/docs/PROVIDERS.md).
+        Prefer to do it yourself? See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/PROVIDERS.md](docs/PROVIDERS.md).
   - type: input
     id: name
     attributes:

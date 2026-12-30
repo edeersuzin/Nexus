@@ -1,8 +1,8 @@
 # Origem do código
 
-O Edeer Launcher é uma adaptação do projeto Ignite, de glkmax:
+O NEXUS é uma adaptação do projeto NEXUS, de glkmax:
 
-- Projeto original: https://github.com/glkmax/Ignite
+- Projeto original: https://github.com/glkmax
 - O código-base foi recebido como arquivo ZIP nesta conversa.
 - O usuário informou que o mantenedor é seu amigo e autorizou a adaptação e o uso do código.
 

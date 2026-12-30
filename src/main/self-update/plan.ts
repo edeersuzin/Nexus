@@ -6,13 +6,13 @@ import { matchAsset } from '../providers/config'
 import type { ReleaseAsset, ReleaseInfo } from '../providers/releases'
 
 /** Repositório com as releases do launcher. */
-export const UPDATE_REPO = 'SEU-USUARIO/EdeerLauncher'
+export const UPDATE_REPO = 'SEU-USUARIO/NEXUS'
 
 /** O zip que o electron-builder gera (win.artifactName no electron-builder.yml). */
-export const UPDATE_ASSET = 'EdeerLauncher-*-win-x64.zip'
+export const UPDATE_ASSET = 'NEXUS-*-win-x64.zip'
 
 /** Executável dentro do zip (win.executableName). */
-export const UPDATE_EXE = 'EdeerLauncher.exe'
+export const UPDATE_EXE = 'NEXUS.exe'
 
 type Version = { core: number[]; pre: string[] }
 
