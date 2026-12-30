@@ -4,9 +4,9 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const dist = join(import.meta.dirname, '..', 'dist')
-const zips = readdirSync(dist).filter((f) => /^EdeerLauncher-.+-win-x64\.zip$/.test(f))
+const zips = readdirSync(dist).filter((f) => /^NEXUS-.+-win-x64\.zip$/.test(f))
 if (!zips.length) {
-  console.error('Nenhum EdeerLauncher-*-win-x64.zip em dist/. Rode npm run build:win antes.')
+  console.error('Nenhum NEXUS-*-win-x64.zip em dist/. Rode npm run build:win antes.')
   process.exit(1)
 }
 for (const f of zips) {
