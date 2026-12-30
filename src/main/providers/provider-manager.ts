@@ -414,7 +414,8 @@ export class ProviderManager {
     const show = this.persisted.showPrerelease
     const list: ProviderInfo[] = this.visible.map((c) => {
       const releases = this.usableReleases(c)
-      // VODKA Continued acompanha também o canal Beta; os demais ports respeitam a preferência global.\n      const latest = latestRelease(releases, show || c.id === 'vodka-continued')
+      // VODKA Continued acompanha também o canal Beta; os demais ports respeitam a preferência global.
+      const latest = latestRelease(releases, show || c.id === 'vodka-continued')
       const installed = this.installedOf(c.id)
       return {
         id: c.id,
