@@ -12,8 +12,8 @@ const rel = (tag: string, names: string[], prerelease = false): ReleaseInfo => (
   publishedAt: '2026-12-10T00:00:00Z',
   prerelease,
   notes: '',
-  url: `https://github.com/glkmax/Ignite/releases/tag/${tag}`,
-  assets: names.map((n) => ({ name: n, url: `https://github.com/x/${n}`, size: 100 }))
+  url: `https://github.com/edeersuzin/Nexus/releases/tag/${tag}`,
+  assets: names.map((n) => ({ name: n, url: `https://github.com/edeersuzin/Nexus/releases/download/test/${n}`, size: 100 }))
 })
 
 describe('versões', () => {
@@ -29,7 +29,7 @@ describe('versões', () => {
 })
 
 describe('qual release instalar', () => {
-  const zip = (v: string): string => `EdeerLauncher-${v}-win-x64.zip`
+  const zip = (v: string): string => `NEXUS-${v}-win-x64.zip`
   it('a estável mais nova que a atual, com o zip do launcher', () => {
     const list = [rel('v0.4.0-beta.1', [zip('0.4.0-beta.1')], true), rel('v0.3.0', [zip('0.3.0')]), rel('v0.2.0', [zip('0.2.0')]), rel('v0.1.0', [zip('0.1.0')])]
     const p = pickUpdate(list, '0.1.0')
@@ -48,7 +48,7 @@ describe('qual release instalar', () => {
 
 describe('sem a API (GitHub limitou as consultas)', () => {
   it('a tag vem da página releases/latest; o zip e a soma, dos nomes de sempre', () => {
-    expect(tagFromReleaseUrl('https://github.com/glkmax/Ignite/releases/tag/v1.0.3', 'glkmax/Ignite')).toBe('v1.0.3')
+    expect(tagFromReleaseUrl('https://github.com/glkmax/Ignite/releases/tag/v1.0.3', 'edeersuzin/Nexus')).toBe('v1.0.3')
     // sem release ainda: o GitHub manda para a lista
     expect(tagFromReleaseUrl('https://github.com/glkmax/Ignite/releases', 'glkmax/Ignite')).toBeNull()
     expect(tagFromReleaseUrl('https://github.com/outro/Ignite/releases/tag/v9.0.0', 'glkmax/Ignite')).toBeNull()
@@ -72,14 +72,14 @@ describe('resultado da troca', () => {
 describe('script que troca os arquivos', () => {
   it('espera o processo sair, copia a versão nova por cima e não mexe em data\\', async () => {
     // caminho com espaço, aspas simples, & e acento: tem que chegar intacto ao script
-    const root = join(mkdtempSync(join(tmpdir(), 'ignite-apply-')), "pasta d'Érik & cia")
+    const root = join(mkdtempSync(join(tmpdir(), 'nexus-apply-')), "pasta d'Érik & cia")
     const staging = join(root, 'update', 'staging')
     const src = join(staging, 'pacote')
-    const dst = join(root, 'Ignite')
+    const dst = join(root, 'NEXUS')
     mkdirSync(join(src, 'resources'), { recursive: true })
     mkdirSync(join(dst, 'resources'), { recursive: true })
     mkdirSync(join(dst, 'data'), { recursive: true })
-    writeFileSync(join(src, 'EdeerLauncher.exe'), 'novo')
+    writeFileSync(join(src, 'NEXUS.exe'), 'novo')
     writeFileSync(join(src, 'resources', 'app.asar'), 'novo asar')
     writeFileSync(join(dst, 'EdeerLauncher.exe'), 'velho')
     writeFileSync(join(dst, 'resources', 'app.asar'), 'velho asar')
