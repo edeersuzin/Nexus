@@ -56,7 +56,7 @@ const groups = [
   }
 ]
 
-export function ChangelogPopup({ version, from }: { version: string; from: string }): React.JSX.Element | null {
+export function ChangelogPopup({ version, from, changelogs }: { version: string; from: string; changelogs: { version: string; notes: string }[] }): React.JSX.Element | null {
   const key = STORAGE_KEY + ':' + version
   const [open, setOpen] = useState(() => {
     try { return localStorage.getItem(key) !== '1' } catch { return true }
@@ -96,7 +96,15 @@ export function ChangelogPopup({ version, from }: { version: string; from: strin
             <div className="changelog__check"><Check size={18} /></div>
             <div><strong>Atualização concluída</strong><span>Confira os recursos disponíveis no NEXUS.</span></div>
           </div>
-          {groups.map(({ title, description, items, icon: Icon }) => (
+          {changelogs.length > 0 ? changelogs.map((release) => (
+            <section className="changelog__group" key={release.version}>
+              <div className="changelog__group-icon"><RefreshCw size={18} /></div>
+              <div className="changelog__group-content">
+                <h3>Versão {release.version}</h3>
+                <p className="changelog__release-notes">{release.notes}</p>
+              </div>
+            </section>
+          )) : groups.map(({ title, description, items, icon: Icon }) => (
             <section className="changelog__group" key={title}>
               <div className="changelog__group-icon"><Icon size={18} /></div>
               <div className="changelog__group-content">
