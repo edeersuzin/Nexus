@@ -1,0 +1,904 @@
+{
+  "providers": [
+    {
+      "id": "larp-nvidia",
+      "name": "Larp (NVIDIA)",
+      "description": {
+        "en": "LarpCity port for NVIDIA cards (Windows). Series X or Series S.",
+        "pt-BR": "Port do LarpCity para placas NVIDIA (Windows). Series X ou Series S."
+      },
+      "repo": [
+        "larpcity/larp",
+        "https://git.larpcity.xyz/larpcity/larp",
+        "https://git.gtahub.st/gamingwithhomie69/larpcity"
+      ],
+      "gpu": "nvidia",
+      "asset": "larp-*-windows-FULL.zip",
+      "updateAsset": "larp-*-windows-UPDATE.zip",
+      "preserve": [
+        "data",
+        "options.ini",
+        "controls.ini",
+        "game-dir.txt",
+        "cache",
+        "mods"
+      ],
+      "saves": "{port}/data/7952987A/saves",
+      "graphics": "{port}/data/7952987A/settings.ini",
+      "setup": [
+        {
+          "run": "{port}/bin/configure.ps1",
+          "args": [
+            "-GameDir",
+            "{game}"
+          ]
+        },
+        {
+          "run": "{port}/bin/larp.exe",
+          "args": [
+            "nv-profile",
+            "--mb",
+            "2048"
+          ],
+          "admin": true,
+          "optional": true,
+          "once": true
+        },
+        {
+          "run": "{port}/2b-Optional-Defender-Exclusion-RunAsAdmin.bat",
+          "admin": true,
+          "optional": true,
+          "once": true
+        }
+      ],
+      "beforePlay": {
+        "run": "{port}/bin/configure.ps1",
+        "args": [
+          "-GameDir",
+          "{game}"
+        ]
+      },
+      "play": [
+        {
+          "label": "Series X",
+          "run": "{port}/series-x.cmd",
+          "console": true
+        },
+        {
+          "label": "Series S",
+          "run": "{port}/series-s.cmd",
+          "console": true
+        }
+      ]
+    },
+    {
+      "id": "larp-amd",
+      "name": "Larp (AMD)",
+      "description": {
+        "en": "LarpCity port for AMD Radeon cards (Windows). Series X or Series S.",
+        "pt-BR": "Port do LarpCity para placas AMD Radeon (Windows). Series X ou Series S."
+      },
+      "repo": [
+        "larpcity/larp",
+        "https://git.larpcity.xyz/larpcity/larp",
+        "https://git.gtahub.st/gamingwithhomie69/larpcity"
+      ],
+      "gpu": "amd",
+      "asset": "larp-*-windows-amd-FULL.zip",
+      "updateAsset": "larp-*-windows-amd-UPDATE.zip",
+      "preserve": [
+        "data",
+        "options.ini",
+        "controls.ini",
+        "game-dir.txt",
+        "cache",
+        "mods"
+      ],
+      "saves": "{port}/data/7952987A/saves",
+      "graphics": "{port}/data/7952987A/settings.ini",
+      "setup": [
+        {
+          "run": "{port}/bin/configure.ps1",
+          "args": [
+            "-GameDir",
+            "{game}"
+          ]
+        },
+        {
+          "run": "{port}/2b-Optional-Defender-Exclusion-RunAsAdmin.bat",
+          "admin": true,
+          "optional": true,
+          "once": true
+        }
+      ],
+      "beforePlay": {
+        "run": "{port}/bin/configure.ps1",
+        "args": [
+          "-GameDir",
+          "{game}"
+        ]
+      },
+      "play": [
+        {
+          "label": "Series X",
+          "run": "{port}/series-x.cmd",
+          "console": true
+        },
+        {
+          "label": "Series S",
+          "run": "{port}/series-s.cmd",
+          "console": true
+        }
+      ]
+    },
+    {
+      "id": "larp-neo-nvidia",
+      "name": "LarpCity Neo (NVIDIA)",
+      "description": {
+        "en": "Experimental C++ edition of LarpCity, for testers (NVIDIA cards). Separate from the regular Larp: its own folder, cache and saves. Series X or Series S.",
+        "pt-BR": "Edição experimental em C++ do LarpCity, para testadores (placas NVIDIA). Separada do Larp normal: pasta, cache e saves próprios. Series X ou Series S."
+      },
+      "repo": [
+        "larpcity/larpcity-neo",
+        "https://git.larpcity.xyz/larpcity/larpcity-neo"
+      ],
+      "gpu": "nvidia",
+      "asset": "larpcity-neo-*-windows-nvidia-FULL.zip",
+      "preserve": [
+        "LarpNeo/data",
+        "LarpNeo/cache",
+        "LarpNeo/logs",
+        "LarpNeo/options.ini",
+        "LarpNeo/controls.ini",
+        "LarpNeo/game-dir.txt",
+        "LarpNeo/mods"
+      ],
+      "saves": "{port}/LarpNeo/data/7952987A/saves",
+      "graphics": "{port}/LarpNeo/data/7952987A/settings.ini",
+      "setup": [
+        {
+          "run": "{port}/LarpNeo/bin/configure.ps1",
+          "args": [
+            "-GameDir",
+            "{game}"
+          ]
+        },
+        {
+          "run": "{port}/LarpNeo/bin/larp.exe",
+          "args": [
+            "nv-profile",
+            "--mb",
+            "2048"
+          ],
+          "admin": true,
+          "optional": true,
+          "once": true
+        },
+        {
+          "run": "{port}/LarpNeo/2b-Optional-Defender-Exclusion-RunAsAdmin.bat",
+          "admin": true,
+          "optional": true,
+          "once": true
+        }
+      ],
+      "beforePlay": {
+        "run": "{port}/LarpNeo/bin/configure.ps1",
+        "args": [
+          "-GameDir",
+          "{game}"
+        ]
+      },
+      "play": [
+        {
+          "label": "Series X",
+          "run": "{port}/LarpNeo/series-x.cmd",
+          "console": true
+        },
+        {
+          "label": "Series S",
+          "run": "{port}/LarpNeo/series-s.cmd",
+          "console": true
+        }
+      ]
+    },
+    {
+      "id": "larp-neo-amd",
+      "name": "LarpCity Neo (AMD)",
+      "description": {
+        "en": "Experimental C++ edition of LarpCity, for testers (AMD Radeon cards). Separate from the regular Larp: its own folder, cache and saves. Series X or Series S.",
+        "pt-BR": "Edição experimental em C++ do LarpCity, para testadores (placas AMD Radeon). Separada do Larp normal: pasta, cache e saves próprios. Series X ou Series S."
+      },
+      "repo": [
+        "larpcity/larpcity-neo",
+        "https://git.larpcity.xyz/larpcity/larpcity-neo"
+      ],
+      "gpu": "amd",
+      "asset": "larpcity-neo-*-windows-amd-FULL.zip",
+      "preserve": [
+        "LarpNeo/data",
+        "LarpNeo/cache",
+        "LarpNeo/logs",
+        "LarpNeo/options.ini",
+        "LarpNeo/controls.ini",
+        "LarpNeo/game-dir.txt",
+        "LarpNeo/mods"
+      ],
+      "saves": "{port}/LarpNeo/data/7952987A/saves",
+      "graphics": "{port}/LarpNeo/data/7952987A/settings.ini",
+      "setup": [
+        {
+          "run": "{port}/LarpNeo/bin/configure.ps1",
+          "args": [
+            "-GameDir",
+            "{game}"
+          ]
+        },
+        {
+          "run": "{port}/LarpNeo/2b-Optional-Defender-Exclusion-RunAsAdmin.bat",
+          "admin": true,
+          "optional": true,
+          "once": true
+        }
+      ],
+      "beforePlay": {
+        "run": "{port}/LarpNeo/bin/configure.ps1",
+        "args": [
+          "-GameDir",
+          "{game}"
+        ]
+      },
+      "play": [
+        {
+          "label": "Series X",
+          "run": "{port}/LarpNeo/series-x.cmd",
+          "console": true
+        },
+        {
+          "label": "Series S",
+          "run": "{port}/LarpNeo/series-s.cmd",
+          "console": true
+        }
+      ]
+    },
+    {
+      "id": "clancy",
+      "name": "Clancy",
+      "devPick": true,
+      "description": {
+        "en": "Clancy port with its own launcher (graphics, controls and the game folder are set there). Works on NVIDIA and AMD.",
+        "pt-BR": "Port Clancy, com launcher próprio (gráficos, controles e pasta do jogo ficam nele). Serve em NVIDIA e AMD."
+      },
+      "repo": "ka1qux/clancy-larp",
+      "asset": "Clancy-*.zip",
+      "preserve": [
+        "launcher.ini",
+        "data",
+        "cache",
+        "logs"
+      ],
+      "optiscaler": "bin",
+      "saves": "{port}/data/7952987A/saves",
+      "graphics": "{port}/data/7952987A/settings.ini",
+      "setup": [
+        {
+          "ini": "{port}/launcher.ini",
+          "set": {
+            "game_dir": "{game}"
+          }
+        },
+        {
+          "run": "{port}/bin/clancy.exe",
+          "args": [
+            "nv-profile",
+            "--mb",
+            "2048"
+          ],
+          "gpu": "nvidia",
+          "admin": true,
+          "optional": true,
+          "once": true
+        }
+      ],
+      "beforePlay": {
+        "ini": "{port}/launcher.ini",
+        "set": {
+          "game_dir": "{game}"
+        }
+      },
+      "play": [
+        {
+          "label": {
+            "en": "Clancy Launcher",
+            "pt-BR": "Launcher do Clancy"
+          },
+          "run": "{port}/Clancy Launcher.exe"
+        },
+        {
+          "label": "Series X",
+          "clancy": "series-x"
+        },
+        {
+          "label": "Series S",
+          "clancy": "series-s"
+        }
+      ]
+    },
+    {
+      "id": "vodka",
+      "name": "VODKA",
+      "description": {
+        "en": "VODKA by skuza, a larp fork tuned for frame rate and VRAM, with its own launcher (graphics, runtimes and PC setup are done there). NVIDIA RTX only. Discontinued: VODKA Continued carries on from it.",
+        "pt-BR": "VODKA, do skuza: fork do larp focado em FPS e VRAM, com launcher próprio (gráficos, runtimes e ajustes do PC ficam nele). Só NVIDIA RTX. Descontinuado: o VODKA Continued segue a partir dele."
+      },
+      "repo": [
+        "skuza-oss/vodka",
+        "https://git.gtahub.st/skuza/vodka"
+      ],
+      "gpu": "nvidia",
+      "asset": "vodka-win64.zip",
+      "preserve": [
+        "launcher-config.json",
+        "data",
+        "cache",
+        "logs",
+        "webview",
+        "D3D12",
+        "dlss",
+        "fsr",
+        "streamline",
+        "mfg",
+        "xess",
+        "dlss-int8",
+        "SDL3.dll",
+        "mods",
+        "ultrawide",
+        "dxgi.dll",
+        "OptiScaler.ini"
+      ],
+      "optiscaler": ".",
+      "saves": "{appdata}/app.skuza.vodka/data/7952987A/saves",
+      "graphics": "{appdata}/app.skuza.vodka/data/7952987A/settings.ini",
+      "setup": [
+        {
+          "json": "{port}\\launcher-config.json",
+          "set": {
+            "paths.gameDir": "{game}",
+            "paths.larpExe": "{port}\\vodka.exe",
+            "paths.dataDir": "{appdata}\\app.skuza.vodka\\data",
+            "paths.cacheDir": "{port}\\cache"
+          }
+        }
+      ],
+      "beforePlay": {
+        "json": "{port}\\launcher-config.json",
+        "set": {
+          "paths.gameDir": "{game}",
+          "paths.larpExe": "{port}\\vodka.exe",
+          "paths.dataDir": "{appdata}\\app.skuza.vodka\\data",
+          "paths.cacheDir": "{port}\\cache"
+        }
+      },
+      "play": [
+        {
+          "label": {
+            "en": "VODKA Launcher",
+            "pt-BR": "Launcher do VODKA"
+          },
+          "run": "{port}/vodka-launcher.exe"
+        }
+      ]
+    },
+    {
+      "id": "minixs",
+      "name": "MiniXS",
+      "description": {
+        "en": "MiniXS by Androtim, a larp-based runtime tuned for low RAM and VRAM use. Works on NVIDIA and AMD. Settings are in the in-game F1 and F10 menus.",
+        "pt-BR": "MiniXS, do Androtim: runtime baseado no larp, feito para gastar pouca RAM e VRAM. Serve em NVIDIA e AMD. As configurações ficam nos menus F1 e F10 dentro do jogo."
+      },
+      "repo": "Androtim/MiniXS",
+      "asset": "MiniXS.exe",
+      "preserve": [
+        "D3D12",
+        "dlss",
+        "fsr",
+        "streamline",
+        "mfg",
+        "mods",
+        "shader-replace",
+        "controls.ini",
+        "game-dir.txt",
+        "data",
+        "cache",
+        "logs"
+      ],
+      "saves": "{localappdata}/victory/data/7952987A/saves",
+      "graphics": "{localappdata}/victory/data/7952987A/settings.ini",
+      "savesWith": [
+        "storage"
+      ],
+      "setup": [
+        {
+          "run": "{port}/MiniXS.exe",
+          "args": [
+            "get-d3d12"
+          ]
+        },
+        {
+          "run": "{port}/MiniXS.exe",
+          "args": [
+            "get-dlss",
+            "--dir",
+            "{port}\\dlss"
+          ],
+          "gpu": "nvidia",
+          "optional": true
+        },
+        {
+          "run": "{port}/MiniXS.exe",
+          "args": [
+            "get-fsr",
+            "--dir",
+            "{port}\\fsr"
+          ],
+          "gpu": "amd",
+          "optional": true
+        },
+        {
+          "run": "{port}/MiniXS.exe",
+          "args": [
+            "nv-profile",
+            "--mb",
+            "2048",
+            "--exe",
+            "MiniXS.exe"
+          ],
+          "gpu": "nvidia",
+          "admin": true,
+          "optional": true,
+          "once": true
+        }
+      ],
+      "play": [
+        {
+          "label": "Series X",
+          "run": "{port}/MiniXS.exe",
+          "args": [
+            "play",
+            "{exe}"
+          ],
+          "env": {
+            "LARP_CACHE_DIR": "{port}\\cache"
+          },
+          "console": true
+        },
+        {
+          "label": "Series S",
+          "run": "{port}/MiniXS.exe",
+          "args": [
+            "play",
+            "{exe}",
+            "--series-s"
+          ],
+          "env": {
+            "LARP_CACHE_DIR": "{port}\\cache"
+          },
+          "console": true
+        }
+      ]
+    },
+    {
+      "id": "mothercore",
+      "name": "MotherCore",
+      "description": {
+        "en": "MotherCore by motherforge: native runtime with full DXIL translation and hardware ray tracing, with its own launcher (graphics, controls and runtimes are set there; it downloads the required DirectX Agility SDK the first time it opens). Needs a DirectX 12 Ultimate card: NVIDIA RTX 20+, AMD RX 6000+ or Intel Arc.",
+        "pt-BR": "MotherCore, do motherforge: runtime nativo com tradução completa para DXIL e ray tracing por hardware, com launcher próprio (gráficos, controles e runtimes ficam nele; na primeira vez que abre ele baixa o DirectX Agility SDK, obrigatório). Precisa de placa DirectX 12 Ultimate: NVIDIA RTX 20+, AMD RX 6000+ ou Intel Arc."
+      },
+      "repo": "motherforge/mothercore",
+      "asset": "mothercore.exe",
+      "preserve": [
+        "launcher.ini",
+        "data",
+        "cache",
+        "logs",
+        "mods",
+        "controls.ini",
+        "D3D12",
+        "dlss",
+        "fsr",
+        "streamline",
+        "xess",
+        "sdl",
+        "mfg",
+        "shader-replace",
+        "dxgi.dll",
+        "OptiScaler.ini"
+      ],
+      "saves": "{port}/data/7952987A/saves",
+      "graphics": "{port}/data/7952987A/settings.ini",
+      "setup": [
+        {
+          "ini": "{port}/launcher.ini",
+          "set": {
+            "game_dir": "{game}"
+          }
+        },
+        {
+          "run": "{port}/mothercore.exe",
+          "args": [
+            "nv-profile",
+            "--mb",
+            "2048"
+          ],
+          "gpu": "nvidia",
+          "admin": true,
+          "optional": true,
+          "once": true
+        }
+      ],
+      "beforePlay": {
+        "ini": "{port}/launcher.ini",
+        "set": {
+          "game_dir": "{game}"
+        }
+      },
+      "play": [
+        {
+          "label": {
+            "en": "MotherCore Launcher",
+            "pt-BR": "Launcher do MotherCore"
+          },
+          "run": "{port}/mothercore.exe"
+        }
+      ]
+    },
+    {
+      "id": "victory-bogdy",
+      "name": "VIctory Bogdy",
+      "description": {
+        "en": "VIctory Bogdy by ByBogdy: AMD-first port (NVIDIA is experimental) with Intel XeSS, AMD FSR and optional DLSS, run from its own launcher. Install the V2 runtime from the launcher's Versions page the first time; the first Play prepares the game and can take over an hour. Needs a CPU with AVX2, BMI2 and FMA.",
+        "pt-BR": "VIctory Bogdy, do ByBogdy: port feito primeiro para AMD (na NVIDIA é experimental), com Intel XeSS, AMD FSR e DLSS opcional, aberto pelo launcher próprio. Na primeira vez, instale o runtime V2 na página Versions do launcher; o primeiro Jogar prepara o jogo e pode levar mais de uma hora. Precisa de processador com AVX2, BMI2 e FMA."
+      },
+      "repo": "https://git.gtahub.st/ByBogdy/victory-bogdy",
+      "portwatch": "victory-bogdy",
+      "activity": "victory-bogdy",
+      "asset": "VIctory-Bogdy-Launcher.exe",
+      "saves": "{localappdata}/VIctoryBogdy/data/7952987A/saves",
+      "savesWith": [
+        "storage"
+      ],
+      "graphics": "{localappdata}/VIctoryBogdy/data/7952987A/settings.ini",
+      "setup": {
+        "json": "{localappdata}/VIctoryBogdy/launcher/config.json",
+        "set": {
+          "game_dir": "{game}"
+        }
+      },
+      "beforePlay": {
+        "json": "{localappdata}/VIctoryBogdy/launcher/config.json",
+        "set": {
+          "game_dir": "{game}"
+        }
+      },
+      "play": [
+        {
+          "label": {
+            "en": "VIctory Bogdy Launcher",
+            "pt-BR": "Launcher do VIctory Bogdy"
+          },
+          "run": "{port}/VIctory-Bogdy-Launcher.exe"
+        }
+      ]
+    },
+    {
+      "id": "larp-more-better",
+      "name": "Larp More Better",
+      "description": {
+        "en": "Larp-based port for any graphics card, with its own desktop launcher (PS5 Pro, Series X and Series S profiles), DLSS and frame generation on NVIDIA. Needs a CPU with AVX2 (x86-64-v3). The first start builds the shader cache and takes a while.",
+        "pt-BR": "Port baseado no Larp para qualquer placa, com launcher próprio (perfis PS5 Pro, Series X e Series S), DLSS e geração de quadros na NVIDIA. Precisa de processador com AVX2 (x86-64-v3). A primeira partida monta o cache de shaders e demora."
+      },
+      "repo": "larp-more-better/larp-more-better",
+      "asset": "LarpMoreBetter-*.zip",
+      "preserve": [
+        "data",
+        "lmb.toml",
+        "lmb.toml.bak",
+        "cache-v07",
+        "cache-v06",
+        "logs",
+        "game-dir.txt",
+        "options.ini",
+        "bindings.ini",
+        "env.ini"
+      ],
+      "saves": "{port}/data/7952987A/saves",
+      "graphics": "{port}/data/7952987A/settings.ini",
+      "setup": [
+        {
+          "text": "{port}/game-dir.txt",
+          "content": "{game}"
+        },
+        {
+          "run": "{port}/bin/larp.exe",
+          "args": [
+            "nv-profile",
+            "--mb",
+            "2048"
+          ],
+          "gpu": "nvidia",
+          "admin": true,
+          "optional": true,
+          "once": true
+        }
+      ],
+      "beforePlay": {
+        "text": "{port}/game-dir.txt",
+        "content": "{game}"
+      },
+      "play": [
+        {
+          "label": {
+            "en": "Larp More Better Launcher",
+            "pt-BR": "Launcher do Larp More Better"
+          },
+          "run": "{port}/larp-launcher.exe"
+        },
+        {
+          "label": "PS5 Pro",
+          "run": "{port}/larp-launcher.exe",
+          "args": [
+            "--play",
+            "--profile",
+            "ps5-pro"
+          ]
+        },
+        {
+          "label": "Series X",
+          "run": "{port}/larp-launcher.exe",
+          "args": [
+            "--play",
+            "--profile",
+            "series-x"
+          ]
+        },
+        {
+          "label": "Series S",
+          "run": "{port}/larp-launcher.exe",
+          "args": [
+            "--play",
+            "--profile",
+            "series-s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "darner",
+      "name": "Darner",
+      "description": {
+        "en": "Darner by TrustNo1: a single program that turns the game's code and shaders into PC ones, with DLSS, FSR, XeSS frame generation and ray tracing. Everything is set in the in-game F1 menu. The first start prepares the shaders and can take several minutes. Needs an NVIDIA GTX 16 or RTX, AMD RX 6000+ or Intel Arc card, and the Visual C++ 2015-2022 x64 runtime.",
+        "pt-BR": "Darner, do TrustNo1: um programa só, que converte o código e os shaders do jogo para PC, com DLSS, FSR, geração de quadros XeSS e ray tracing. Tudo se ajusta no menu F1 dentro do jogo. A primeira abertura prepara os shaders e pode levar vários minutos. Precisa de placa NVIDIA GTX 16 ou RTX, AMD RX 6000+ ou Intel Arc, e do Visual C++ 2015-2022 x64."
+      },
+      "repo": "https://git.gtahub.st/TrustNo1/Darner",
+      "portwatch": "darner",
+      "activity": "darner",
+      "asset": "darner.exe",
+      "saves": "{localappdata}/darner/data/7952987A/saves",
+      "savesWith": [
+        "storage"
+      ],
+      "graphics": "{localappdata}/darner/data/7952987A/settings.ini",
+      "setup": [
+        {
+          "run": "{port}/darner.exe",
+          "args": [
+            "get-dlss"
+          ],
+          "gpu": "nvidia",
+          "optional": true,
+          "once": true
+        },
+        {
+          "run": "{port}/darner.exe",
+          "args": [
+            "get-fsr"
+          ],
+          "gpu": "amd",
+          "optional": true,
+          "once": true
+        },
+        {
+          "run": "{port}/darner.exe",
+          "args": [
+            "nv-profile",
+            "--mb",
+            "2048"
+          ],
+          "gpu": "nvidia",
+          "admin": true,
+          "optional": true,
+          "once": true
+        }
+      ],
+      "play": [
+        {
+          "label": {
+            "en": "Play",
+            "pt-BR": "Jogar"
+          },
+          "run": "{port}/darner.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute"
+          ],
+          "env": {
+            "DARNER_GAME_DIR": "{game}"
+          },
+          "console": true
+        },
+        {
+          "label": "Series X",
+          "run": "{port}/darner.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-x"
+          ],
+          "env": {
+            "DARNER_GAME_DIR": "{game}"
+          },
+          "console": true
+        },
+        {
+          "label": "Series S",
+          "run": "{port}/darner.exe",
+          "args": [
+            "run",
+            "{exe}",
+            "--execute",
+            "--console",
+            "series-s"
+          ],
+          "env": {
+            "DARNER_GAME_DIR": "{game}"
+          },
+          "console": true
+        }
+      ]
+    },
+    {
+      "id": "tequila",
+      "name": "Tequila",
+      "description": {
+        "en": "Tequila by recompdev: a VODKA-based port focused on picture quality and steady frame pacing, with its own launcher (graphics, runtimes and PC setup are done there). On first use, install the runtimes in its Runtimes tab. NVIDIA RTX only.",
+        "pt-BR": "Tequila, do recompdev: port baseado no VODKA, focado em qualidade de imagem e fluidez, com launcher próprio (gráficos, runtimes e ajustes do PC ficam nele). No primeiro uso, instale os runtimes na aba Runtimes dele. Só NVIDIA RTX."
+      },
+      "repo": "recompdev/tequila",
+      "portwatch": "recompdev-tequila",
+      "activity": "tequila",
+      "gpu": "nvidia",
+      "asset": "tequila-win64.zip",
+      "preserve": [
+        "launcher-config.json",
+        "data",
+        "cache",
+        "logs",
+        "webview",
+        "D3D12",
+        "dlss",
+        "fsr",
+        "streamline",
+        "mfg",
+        "xess",
+        "dlss-int8",
+        "dlss-nr-compat",
+        "SDL3.dll",
+        "mods",
+        "ultrawide",
+        "dxgi.dll",
+        "OptiScaler.ini",
+        "bindings.ini"
+      ],
+      "optiscaler": ".",
+      "saves": "{appdata}/app.tequila.launcher/data/7952987A/saves",
+      "graphics": "{appdata}/app.tequila.launcher/data/7952987A/settings.ini",
+      "setup": [
+        {
+          "json": "{port}\\launcher-config.json",
+          "set": {
+            "paths.gameDir": "{game}",
+            "paths.larpExe": "{port}\\tequila.exe",
+            "paths.dataDir": "{appdata}\\app.tequila.launcher\\data",
+            "paths.cacheDir": "{port}\\cache"
+          }
+        }
+      ],
+      "beforePlay": {
+        "json": "{port}\\launcher-config.json",
+        "set": {
+          "paths.gameDir": "{game}",
+          "paths.larpExe": "{port}\\tequila.exe",
+          "paths.dataDir": "{appdata}\\app.tequila.launcher\\data",
+          "paths.cacheDir": "{port}\\cache"
+        }
+      },
+      "play": [
+        {
+          "label": {
+            "en": "Tequila Launcher",
+            "pt-BR": "Launcher do Tequila"
+          },
+          "run": "{port}/tequila-launcher.exe"
+        }
+      ]
+    },
+    {
+      "id": "vodka-continued",
+      "name": "VODKA Continued",
+      "description": {
+        "en": "Vodka Continued by ClemEsBot1: carries on from the last VODKA, which was discontinued, with lower memory use and a new launcher (graphics, runtimes and PC setup are done there). Uses the same saves and settings as VODKA. On first use, install the runtimes in its System page. NVIDIA RTX; AMD RX 6000+ is experimental.",
+        "pt-BR": "Vodka Continued, do ClemEsBot1: continua a última versão do VODKA, que foi descontinuado, com menos uso de memória e launcher novo (gráficos, runtimes e ajustes do PC ficam nele). Usa os mesmos saves e configurações do VODKA. No primeiro uso, instale os runtimes na página System dele. NVIDIA RTX; AMD RX 6000+ é experimental."
+      },
+      "repo": [
+        "https://git.gtahub.st/ClemEsBot1/vodka-continued",
+        "https://codefloe.com/ClemEsBot1/vodka-continued"
+      ],
+      "asset": "vodka-continued-win64.zip",
+      "preserve": [
+        "launcher-config.json",
+        "data",
+        "cache",
+        "logs",
+        "webview",
+        "D3D12",
+        "dlss",
+        "fsr",
+        "streamline",
+        "mfg",
+        "xess",
+        "dlss-int8",
+        "dlss-nr-compat",
+        "SDL3.dll",
+        "mods",
+        "ultrawide",
+        "dxgi.dll",
+        "OptiScaler.ini",
+        "bindings.ini"
+      ],
+      "optiscaler": ".",
+      "saves": "{appdata}/app.skuza.vodka/data/7952987A/saves",
+      "graphics": "{appdata}/app.skuza.vodka/data/7952987A/settings.ini",
+      "setup": [
+        {
+          "json": "{port}\\launcher-config.json",
+          "set": {
+            "paths.gameDir": "{game}",
+            "paths.larpExe": "{port}\\vodka-continued.exe",
+            "paths.dataDir": "{appdata}\\app.skuza.vodka\\data",
+            "paths.cacheDir": "{port}\\cache"
+          }
+        }
+      ],
+      "beforePlay": {
+        "json": "{port}\\launcher-config.json",
+        "set": {
+          "paths.gameDir": "{game}",
+          "paths.larpExe": "{port}\\vodka-continued.exe",
+          "paths.dataDir": "{appdata}\\app.skuza.vodka\\data",
+          "paths.cacheDir": "{port}\\cache"
+        }
+      },
+      "play": [
+        {
+          "label": {
+            "en": "VODKA Continued Launcher",
+            "pt-BR": "Launcher do VODKA Continued"
+          },
+          "run": "{port}/vodka-continued-launcher.exe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+/*
+ * Two colours: black and purple. Everything else is a step between them, or white for text.
+ * Purple means "this is the action" or "this is how far it got"; nothing decorative uses it.
+ * States have no colour of their own (no red, no green): words and weight say it. See DESIGN.md.
+ */
+:root {
+  /* surfaces */
+  --bg: #000000;
+  --surface: #130e1c;
+  --surface-2: #221934;
+  --surface-3: #30234a; /* hover over surface-2 */
+
+  /* text: 4.5:1 or more over every surface above */
+  --text: #f5f2fa;
+  --text-2: #d5cee0;
+  --text-3: #a8a1b5;
+
+  /* purple: fill (white text on it) and link (text on black) */
+  --accent: #8a46ff;
+  --accent-hover: #9a5eff;
+  --accent-soft: #2f1c58; /* tint behind a purple label */
+  --link: #b794ff;
+  --line: #3a2f50;
+
+  --font: Onest, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+
+  --r-lg: 18px; /* cards */
+  --r: 12px; /* buttons, fields, rows */
+
+  --target: 44px;
+  --title-bar: 40px;
+
+  --z-title: 20;
+  --z-drawer: 30;
+  --z-popup: 40;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 150ms;
+  --slow: 260ms;
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+    --slow: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important; /* reduced motion wins over any animation */
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
