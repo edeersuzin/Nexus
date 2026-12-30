@@ -7,7 +7,7 @@ import { SupportPopup } from './components/SupportPopup'
 import { TitleBar } from './components/TitleBar'
 import { UpdateNotice } from './components/UpdateSection'
 import { VerifyNotice } from './components/VerifyFiles'
-import { connectLauncher, useLauncher } from './store/launcher'
+import { connectLauncher, refreshLauncherState, useLauncher } from './store/launcher'
 
 export function App(): React.JSX.Element {
   const state = useLauncher((s) => s.state)
@@ -20,7 +20,7 @@ export function App(): React.JSX.Element {
   return (
     <div className="palco" data-fase={state?.phase}>
       <TitleBar />
-      {state && (
+      {state ? (
         <>
           <main className="cena">
             <div className="notices">
@@ -38,6 +38,16 @@ export function App(): React.JSX.Element {
           {state.appUpdate.updatedFrom && <ChangelogPopup version={state.appUpdate.current} from={state.appUpdate.updatedFrom} changelogs={state.appUpdate.changelogs} />}
           {state.supportPopup && <SupportPopup />}
         </>
+      ) : (
+        <main className="cena startup-error">
+          <div className="notices">
+            <h2>NEXUS não conseguiu iniciar</h2>
+            <p className="aviso" role="alert">{actionError ?? 'Aguardando resposta do processo principal...'}</p>
+            <button className="botao cta" type="button" onClick={() => void refreshLauncherState()}>
+              Tentar novamente
+            </button>
+          </div>
+        </main>
       )}
     </div>
   )
