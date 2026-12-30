@@ -56,7 +56,7 @@ interface Ready {
 }
 
 export class SelfUpdater {
-  readonly enabled = (UPDATE_REPO !== 'SEU-USUARIO/EdeerLauncher' && app.isPackaged) || dev('LAUNCHER_SELF_UPDATE') === '1'
+  readonly enabled = (UPDATE_REPO !== 'SEU-USUARIO/NEXUS' && app.isPackaged) || dev('LAUNCHER_SELF_UPDATE') === '1'
   readonly current = dev('LAUNCHER_SELF_VERSION') || app.getVersion()
   private status: AppUpdateState['status'] = 'idle'
   private version: string | null = null
