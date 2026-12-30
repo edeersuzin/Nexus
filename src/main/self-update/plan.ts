@@ -6,7 +6,7 @@ import { matchAsset } from '../providers/config'
 import type { ReleaseAsset, ReleaseInfo } from '../providers/releases'
 
 /** Repositório com as releases do launcher. */
-export const UPDATE_REPO = 'SEU-USUARIO/NEXUS'
+export const UPDATE_REPO = 'edeersuzin/LauncherGTA6'
 
 /** O zip que o electron-builder gera (win.artifactName no electron-builder.yml). */
 export const UPDATE_ASSET = 'NEXUS-*-win-x64.zip'
