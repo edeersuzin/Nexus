@@ -1,11 +1,11 @@
 # Contributing
 
-Thanks for helping! The most common contribution is a new **provider** (a port that Ignite can install
+Thanks for helping! The most common contribution is a new **provider** (a port that NEXUS can install
 and launch). There are two ways to add one.
 
 ## Option 1: request a provider (issue)
 
-No code needed. [Open a provider request](https://github.com/glkmax/Ignite/issues/new?template=provider-request.yml) and fill in:
+No code needed. [Open a provider request](.github/ISSUE_TEMPLATE/provider-request.yml) and fill in:
 
 - the repository with the port's releases (GitHub, or a Gitea/Forgejo server), which must be public;
 - which release file to download (and the update package, if the port has one);
@@ -22,22 +22,22 @@ A maintainer writes the entry, tests it and links the pull request to your issue
    write the `setup`, `beforePlay` and `play` scripts.
 3. Test it (see [Testing your provider](docs/PROVIDERS.md#testing-your-provider)):
    - `pnpm test` passes (it parses the real `providers.json`);
-   - install, update, play every button and remove it in Ignite.
+   - install, update, play every button and remove it in NEXUS.
 4. Open a pull request. The template has a short checklist.
 
 ### Rules for providers
 
-- **Public releases only.** Ignite reads the repository's releases without a login and downloads only from
+- **Public releases only.** NEXUS reads the repository's releases without a login and downloads only from
   that repository's server.
 - **Scripts live in the port's release**, not in this repository. `providers.json` only says what to run.
 - **Keep the `id` forever.** It is the folder name on players' PCs.
 - **Ask for admin only when needed**, in a step of its own, `optional` when the port works without it.
 - **No hidden downloads.** Scripts must not fetch and run code from elsewhere.
-- **Publish a checksum** (`<file>.sha256` or `SHA256SUMS.txt`) with each release when you can: Ignite
+- **Publish a checksum** (`<file>.sha256` or `SHA256SUMS.txt`) with each release when you can: NEXUS
   verifies it before extracting.
 - Give `description` (and `label`s) in English, and in Brazilian Portuguese if you can (`{"en": …, "pt-BR": …}`).
 
-Merged providers reach players with the next Ignite release: Ignite updates itself.
+Merged providers reach players with the next NEXUS release: NEXUS updates itself.
 
 ## Other changes
 
