@@ -1,5 +1,5 @@
 ---
-name: Edeer Launcher, preto e roxo
+name: NEXUS, preto e roxo
 colors:
   bg: "#000000"
   surface: "#130e1c"
@@ -13,7 +13,7 @@ colors:
   line: "#3a2f50"
 ---
 
-# Design System: Edeer Launcher
+# Design System: NEXUS
 
 Visual escolhido pelo dono do projeto em dezembro de 2026 (proposta "F · Lista"): minimalista, duas cores,
 simples de usar. Tokens em `src/renderer/src/styles/tokens.css`, estilo em `app.css`, componentes em
@@ -22,7 +22,7 @@ simples de usar. Tokens em `src/renderer/src/styles/tokens.css`, estilo em `app.
 ## 1. A ideia
 
 Preto no fundo, roxo na ação. O que dá cor à tela são os **ícones dos ports**: por isso eles são grandes e nada
-em volta compete com eles. A assinatura do Edeer Launcher é o **VI**, que enche de roxo conforme o jogo baixa.
+em volta compete com eles. A assinatura do NEXUS é o **VI**, que enche de roxo conforme o jogo baixa.
 Só tema escuro, por decisão. Janela de 1024×600 a 1920×1080.
 
 ## 2. Cores
