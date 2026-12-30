@@ -20,6 +20,7 @@ describe('versões', () => {
   it('compara como semver', () => {
     expect(compareVersions('0.2.0', '0.1.9')).toBeGreaterThan(0)
     expect(compareVersions('v1.10.0', '1.9.0')).toBeGreaterThan(0)
+    expect(compareVersions('v.1.0.3', '1.0.2')).toBeGreaterThan(0)
     expect(compareVersions('1.0.0', '1.0.0')).toBe(0)
     expect(compareVersions('1.0.0', '1.0.0-beta.2')).toBeGreaterThan(0)
     expect(compareVersions('1.0.0-beta.10', '1.0.0-beta.2')).toBeGreaterThan(0)
@@ -58,6 +59,8 @@ describe('sem a API (GitHub limitou as consultas)', () => {
     expect(p?.asset.url).toBe('https://github.com/edeersuzin/Nexus/releases/download/v1.0.3/NEXUS-1.0.3-win-x64.zip')
     expect(r.assets[1].name).toBe('NEXUS-1.0.3-win-x64.zip.sha256')
     expect(pickUpdate([r], '1.0.3')).toBeNull()
+    const dottedTag = rel('v.1.0.3', [zip('1.0.3')])
+    expect(pickUpdate([dottedTag], '1.0.2')?.version).toBe('1.0.3')
   })
 })
 
