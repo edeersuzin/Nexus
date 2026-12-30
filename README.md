@@ -1,61 +1,61 @@
 # NEXUS
 
 <p align="center">
-  <strong>Seu espaço para instalar, organizar e manter seus ports em um só lugar.</strong>
+  <strong>Your hub to install, organize, and manage your ports in one place.</strong>
   <br />
-  Um launcher portátil para Windows, com downloads gerenciados, catálogo de versões e atualização automática.
+  A portable Windows launcher with managed downloads, version browsing, and automatic updates.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-8B5CF6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10 e 11" />
+  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-8B5CF6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10 and 11" />
   <img src="https://img.shields.io/badge/Electron-Desktop-06B6D4?style=for-the-badge&logo=electron&logoColor=white" alt="Electron" />
   <img src="https://img.shields.io/badge/React-19-EC4899?style=for-the-badge&logo=react&logoColor=white" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-7-6366F1?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/edeersuzin/Nexus/releases/latest">Baixar versão mais recente</a>
+  <a href="https://github.com/edeersuzin/Nexus/releases/latest">Download the latest version</a>
   ·
-  <a href="https://github.com/edeersuzin/Nexus/issues">Reportar problema</a>
+  <a href="https://github.com/edeersuzin/Nexus/issues">Report an issue</a>
 </p>
 
 ---
 
-## ✦ Sobre o NEXUS
+## ✦ About NEXUS
 
-O **NEXUS** é um launcher portátil para Windows criado para centralizar o gerenciamento de instalações, ports e atualizações em uma interface simples e moderna.
+**NEXUS** is a portable Windows launcher designed to bring installation, port management, and updates together in one clean, modern interface.
 
-A proposta é deixar as tarefas do dia a dia em um só lugar: acompanhar downloads, escolher versões, manter seus ports organizados, gerenciar saves e atualizar o próprio launcher.
+Its goal is to make everyday tasks easier: monitor downloads, browse versions, keep ports organized, manage save files, and keep the launcher itself up to date.
 
-## ✦ Recursos
+## ✦ Features
 
-| Recurso | Descrição |
+| Feature | Description |
 | --- | --- |
-| **Gerenciador de downloads** | Acompanhe velocidade, progresso e estado do download, com suporte a pausa e retomada. |
-| **Instalação configurável** | Execute etapas de download, extração, movimentação e limpeza definidas no seu próprio plano de instalação. |
-| **Catálogo de ports** | Consulte versões, changelogs e pré-lançamentos publicados nos repositórios configurados. |
-| **Gerenciamento de versões** | Instale, atualize ou reverta ports, com verificação de integridade SHA-256. |
-| **Múltiplas fontes** | Suporte a repositórios GitHub e Gitea/Forgejo. |
-| **Detecção de hardware** | Identificação da GPU para organizar as opções compatíveis e apresentar recomendações disponíveis. |
-| **Gerenciamento de saves** | Faça backups, restaure ou importe saves de outras instalações. |
-| **Perfis gráficos** | Salve configurações em perfis e aplique opções compatíveis entre ports. |
-| **Atualização automática** | Verifique novas versões do NEXUS e atualize o launcher preservando seus dados. |
-| **Dois idiomas** | Interface disponível em português brasileiro e inglês. |
+| **Download manager** | Monitor download speed, progress, and status, with pause and resume support. |
+| **Custom installation workflow** | Run download, extraction, file-moving, and cleanup steps defined in your own installation plan. |
+| **Ports catalog** | Browse versions, changelogs, and pre-releases published by configured repositories. |
+| **Version management** | Install, update, or roll back ports, with SHA-256 integrity checks. |
+| **Multiple sources** | Supports GitHub and Gitea/Forgejo repositories. |
+| **Hardware detection** | Detects your GPU to organize compatible options and display available recommendations. |
+| **Save management** | Back up, restore, and import saves from other installations. |
+| **Graphics profiles** | Save settings in profiles and apply supported options across ports. |
+| **Automatic updates** | Check for new NEXUS releases and update the launcher while preserving your data. |
+| **Two languages** | Interface available in English and Brazilian Portuguese. |
 
-## ✦ Instalação
+## ✦ Installation
 
-1. Acesse a página de [Releases](https://github.com/edeersuzin/Nexus/releases/latest).
-2. Baixe o arquivo portátil `NEXUS-<versão>-win-x64.zip).
-3. Extraia o conteúdo para uma pasta com permissão de escrita.
-4. Execute `NEXUS.exe`.
+1. Visit the [Releases](https://github.com/edeersuzin/Nexus/releases/latest) page.
+2. Download the portable `NEXUS-<version>-win-x64.zip` package.
+3. Extract it to a folder where you have write permissions.
+4. Run `NEXUS.exe`.
 
-> **Dica:** evite extrair o launcher dentro de `Program Files`. Use uma pasta própria, como `D:\Apps\NEXUS`.
+> **Tip:** Avoid extracting the launcher into `Program Files`. Use a dedicated folder, such as `D:\\Apps\\NEXUS`.
 
-## ✦ Configuração
+## ✦ Configuration
 
-### Plano de instalação
+### Installation plan
 
-O plano de instalação é definido localmente em:
+The installation plan is configured locally at:
 
 ```text
 resources/
@@ -63,16 +63,16 @@ resources/
     └── install.json
 ```
 
-Esse arquivo é específico de cada instalação e não é incluído no pacote portátil por padrão. Para entender o formato e configurar seu próprio plano, consulte:
+This file is specific to each installation and is not included in the portable package by default. To learn how to configure your own plan, see:
 
-- [Guia de configuração](resources/game/README.md)
-- [Guia em português](resources/game/LEIA-ME.md)
+- [Configuration guide](resources/game/README.md)
+- [Portuguese guide](resources/game/LEIA-ME.md)
 
-O NEXUS não fornece links nem arquivos de instalação. Cada usuário configura suas próprias fontes e é responsável por verificar a origem e os direitos de uso dos arquivos baixados.
+NEXUS does not provide download links or installation files. Each user configures their own sources and is responsible for verifying the origin of downloaded files and the rights to use them.
 
-### Catálogo de ports
+### Ports catalog
 
-As fontes do catálogo são configuradas em:
+Catalog sources are configured in:
 
 ```text
 resources/
@@ -80,23 +80,23 @@ resources/
     └── providers.json
 ```
 
-Consulte a documentação para conhecer a estrutura dos providers:
+For details about provider configuration, see:
 
-- [Documentação de providers](docs/PROVIDERS.md)
-- [Guia de providers](resources/providers/README.md)
-- [Guia em português](resources/providers/LEIA-ME.md)
+- [Provider documentation](docs/PROVIDERS.md)
+- [Provider guide](resources/providers/README.md)
+- [Portuguese guide](resources/providers/LEIA-ME.md)
 
-## ✦ Desenvolvimento
+## ✦ Development
 
-### Requisitos
+### Requirements
 
-- Windows 10 ou 11
-- [Node.js 22 ou superior](https://nodejs.org/)
+- Windows 10 or 11
+- [Node.js 22 or later](https://nodejs.org/)
 - npm
 
-### Preparar o ambiente
+### Getting started
 
-Clone o repositório e instale as dependências:
+Clone the repository and install its dependencies:
 
 ```powershell
 git clone https://github.com/edeersuzin/Nexus.git
@@ -105,42 +105,44 @@ npm install
 npm run dev
 ```
 
-### Scripts disponíveis
+### Available scripts
 
-| Comando | Ação |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Inicia o ambiente de desenvolvimento. |
-| `npm run typecheck` | Verifica os tipos TypeScript. |
-| `npm run test` | Executa os testes unitários. |
-| `npm run test:e2e` | Executa os testes end-to-end. |
-| `npm run build` | Compila a aplicação. |
-| `npm run build:dir` | Gera a versão portátil descompactada. |
-| `npm run build:win` | Gera o pacote para Windows. |
-| `npm run release:win` | Gera o pacote de release e seu checksum SHA-256. |
+| `npm run dev` | Starts the development environment. |
+| `npm run typecheck` | Checks TypeScript types. |
+| `npm run test` | Runs unit tests. |
+| `npm run test:e2e` | Runs end-to-end tests. |
+| `npm run build` | Builds the application. |
+| `npm run build:dir` | Creates an unpacked portable build. |
+| `npm run build:win` | Builds the Windows package. |
+| `npm run release:win` | Creates the release package and its SHA-256 checksum. |
 
-## ✦ Tecnologias
+## ✦ Technologies
 
-- **Electron** — aplicação desktop.
-- **React** — interface.
-- **TypeScript** — tipagem e estrutura do código.
-- **electron-vite** — desenvolvimento e build.
-- **Zustand** — gerenciamento de estado.
-- **aria2** — mecanismo de download.
+- **Electron** — desktop application framework.
+- **React** — user interface.
+- **TypeScript** — application structure and type safety.
+- **electron-vite** — development and build tooling.
+- **Zustand** — state management.
+- **aria2** — download engine.
 
-## ✦ Segurança e responsabilidade
+## ✦ Safety and responsibility
 
-O NEXUS funciona como uma ferramenta de organização e automação. Ele **não hospeda, armazena ou distribui arquivos de terceiros**. Os downloads são realizados a partir das fontes configuradas pelo usuário.
+NEXUS is an organization and automation tool. It **does not host, store, or distribute third-party files**. Downloads are performed from sources configured by the user.
 
-O usuário é responsável por verificar a procedência dos arquivos, respeitar os direitos aplicáveis e utilizar apenas conteúdos que tenha autorização para baixar.
+Users are responsible for verifying file sources, respecting applicable rights, and downloading only content they are authorized to access.
 
-## ✦ Créditos
+## ✦ Credits
 
-O NEXUS foi desenvolvido por **Edeer**, a partir de uma base de projeto utilizada com autorização de seu mantenedor. A identidade visual, as adaptações e a evolução desta versão são mantidas separadamente.
+NEXUS is developed and maintained by **Edeer**.
+
+The project builds upon the original launcher foundation created by **[glkmax](https://github.com/glkmax)**. Credit and appreciation go to the original author for the work that helped make NEXUS possible.
 
 ---
 
 <p align="center">
   <strong>NEXUS</strong>
   <br />
-  <sub>Organize. Instale. Atualize.</sub>
+  <sub>Organize. Install. Update.</sub>
 </p>
