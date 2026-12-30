@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { DownloadView } from './components/DownloadView'
+import { ChangelogPopup } from './components/ChangelogPopup'
 import { ProvidersPanel } from './components/ProvidersPanel'
 import { SettingsDrawer } from './components/SettingsDrawer'
 import { SupportPopup } from './components/SupportPopup'
@@ -34,6 +35,7 @@ export function App(): React.JSX.Element {
             {ports ? <ProvidersPanel state={state} /> : <DownloadView state={state} />}
           </main>
           <SettingsDrawer state={state} />
+          {state.appUpdate.updatedFrom && <ChangelogPopup version={state.appUpdate.current} from={state.appUpdate.updatedFrom} />}
           {state.supportPopup && <SupportPopup />}
         </>
       )}
