@@ -10,7 +10,8 @@ export function TitleBar(): React.JSX.Element {
   return (
     <header className="barra-titulo">
       <div className="barra-titulo__arrasto" onDoubleClick={() => void act('window:maximize')}>
-        <Mark height={14} />
+        <Mark height={17} />
+        <span className="barra-titulo__marca">NEXUS</span>
         {name && <span className="barra-titulo__nome">{name}</span>}
       </div>
       <div className="barra-titulo__botoes">

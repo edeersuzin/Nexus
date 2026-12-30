@@ -1,8 +1,8 @@
 {
-  "name": "edeer-launcher",
-  "productName": "Edeer Launcher",
+  "name": "nexus-launcher",
+  "productName": "NEXUS",
   "version": "0.1.0",
-  "description": "Edeer Launcher — portable Windows launcher for installing the game and managing PC ports.",
+  "description": "NEXUS — modern game launcher with a Vice City-inspired identity.",
   "homepage": "",
   "private": true,
   "main": "./out/main/index.js",
