@@ -19,6 +19,10 @@
   <a href="https://github.com/edeersuzin/Nexus/issues">Report an issue</a>
 </p>
 
+<p align="center">
+  <a href="https://hits.sh/github.com/edeersuzin/Nexus/"><img src="https://hits.sh/github.com/edeersuzin/Nexus.svg?style=for-the-badge&label=VIEWS&color=00d1c7" alt="Repository views" /></a>
+</p>
+
 ---
 
 ## ✦ About NEXUS
