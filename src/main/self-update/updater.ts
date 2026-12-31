@@ -56,7 +56,7 @@ interface Ready {
 }
 
 export class SelfUpdater {
-  readonly enabled = (UPDATE_REPO !== 'SEU-USUARIO/NEXUS' && app.isPackaged) || dev('LAUNCHER_SELF_UPDATE') === '1'
+  readonly enabled = (UPDATE_REPO !== 'SEU-USUARIO/EdeerLauncher' && app.isPackaged) || dev('LAUNCHER_SELF_UPDATE') === '1'
   readonly current = dev('LAUNCHER_SELF_VERSION') || app.getVersion()
   private status: AppUpdateState['status'] = 'idle'
   private version: string | null = null
@@ -103,15 +103,6 @@ export class SelfUpdater {
       error: this.error,
       checkedAt: this.checkedAt,
       updatedFrom: this.updatedFrom,
-      changelogs: this.updatedFrom
-        ? this.releases
-            .filter((r) => {
-              const v = r.tag.replace(/^v\.?/i, '')
-              return compareVersions(v, this.updatedFrom!) > 0 && compareVersions(v, this.current) <= 0 && !!r.notes.trim()
-            })
-            .sort((a, b) => compareVersions(a.tag, b.tag))
-            .map((r) => ({ version: r.tag.replace(/^v\.?/i, ''), notes: r.notes }))
-        : [],
       auto: this.enabled && this.startup
     }
   }

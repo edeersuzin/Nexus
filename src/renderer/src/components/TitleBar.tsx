@@ -5,12 +5,14 @@ import { Mark } from './Mark'
 export function TitleBar(): React.JSX.Element {
   const act = useLauncher((s) => s.act)
   const setDrawer = useLauncher((s) => s.setDrawer)
+  const name = useLauncher((s) => s.state?.gameName)
   const t = useT()
   return (
     <header className="barra-titulo">
       <div className="barra-titulo__arrasto" onDoubleClick={() => void act('window:maximize')}>
-        <Mark height={18} />
+        <Mark height={17} />
         <span className="barra-titulo__marca">NEXUS</span>
+        {name && <span className="barra-titulo__nome">{name}</span>}
       </div>
       <div className="barra-titulo__botoes">
         <button className="botao-janela" aria-label={t.launcher.settings} title={t.launcher.settings} onClick={() => setDrawer(true)}>

@@ -398,8 +398,6 @@ export interface AppUpdateState {
   auto: boolean
   /** esta abertura veio de uma atualização: versão anterior */
   updatedFrom: string | null
-  /** Notas das releases incluídas nesta atualização, da mais antiga para a mais nova. */
-  changelogs: { version: string; notes: string }[]
 }
 
 export interface LauncherState {

@@ -74,26 +74,15 @@ export function connectLauncher(): () => void {
       speeds: s.state?.phase === 'downloading' || s.state?.phase === 'verifying' ? [...s.speeds, progress.speed].slice(-SPEED_SAMPLES) : s.speeds
     }))
   )
-  void refreshLauncherState()
+  void window.launcher.invoke('state:get').then((r) => {
+    if (r.ok) {
+      applyLocale(r.data)
+      useLauncher.setState({ state: r.data, progress: r.data.progress })
+    }
+  })
   return () => {
     offState()
     offProgress()
-  }
-}
-
-/** Busca o estado inicial e nunca deixa uma falha de IPC virar uma janela preta sem explicação. */
-export async function refreshLauncherState(): Promise<void> {
-  try {
-    const r = await window.launcher.invoke('state:get')
-    if (!r.ok) {
-      useLauncher.setState({ actionError: `Falha ao carregar o NEXUS: ${r.error}` })
-      return
-    }
-    applyLocale(r.data)
-    useLauncher.setState({ state: r.data, progress: r.data.progress, actionError: null })
-  } catch (err) {
-    const detail = err instanceof Error ? err.message : String(err)
-    useLauncher.setState({ actionError: `Não foi possível comunicar com o processo principal do NEXUS: ${detail}` })
   }
 }
 

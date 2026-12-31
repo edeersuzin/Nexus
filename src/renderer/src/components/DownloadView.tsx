@@ -346,7 +346,7 @@ function StartView({ state }: { state: LauncherState }): React.JSX.Element {
             {state.phase === 'unconfigured' ? t.app.unconfigured : size ? t.app.readyToInstallSize(size) : t.app.readyToInstall}
           </p>
         </div>
-        <Mark height={176} fraction={0} />
+        <Mark height={144} fraction={0} />
       </div>
       <FolderCard state={state} />
       <div className="start__actions">
@@ -385,7 +385,7 @@ function RunView({ state }: { state: LauncherState }): React.JSX.Element {
   return (
     <>
       <div className="run__top">
-        <Mark height={176} fraction={phase === 'postInstall' ? 1 : fraction} />
+        <Mark height={144} fraction={phase === 'postInstall' ? 1 : fraction} />
         <div className="run__text">
           <h1 className="titulo-jogo" data-small={showPct || undefined}>
             {verify.repairing && phase === 'downloading' ? t.launcher.repairingHeading : t.launcher.heading[phase]}

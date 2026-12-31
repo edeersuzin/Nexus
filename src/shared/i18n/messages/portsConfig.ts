@@ -59,7 +59,7 @@ export const en = {
     checksumTooLarge: 'SHA-256 checksum file is too large.',
     downloadFailed: (status: number) => `Download failed (${status}).`,
     serverTrouble: (site: string | null, status: number | null) =>
-      `${site ?? 'GitHub'} is having trouble sending this version${status ? ` (error ${status})` : ''}. NEXUS tried several times: try again later or pick another version.`,
+      `${site ?? 'GitHub'} is having trouble sending this version${status ? ` (error ${status})` : ''}. Edeer Launcher tried several times: try again later or pick another version.`,
     downloadCanceled: 'Download canceled.',
     downloadIncomplete: 'Download incomplete; try again.'
   },
@@ -75,7 +75,7 @@ export const en = {
   },
   /** index.ts: diálogos e validação dos argumentos que chegam pelo IPC */
   main: {
-    windowTitle: 'NEXUS',
+    windowTitle: 'Edeer Launcher',
     unauthorizedOrigin: 'unauthorized origin',
     invalidArg: (what: string) => `invalid ${what}`,
     argCopy: 'copy',
@@ -159,7 +159,7 @@ export const ptBR: typeof en = {
     checksumTooLarge: 'Arquivo de soma SHA-256 grande demais.',
     downloadFailed: (status: number) => `Download falhou (${status}).`,
     serverTrouble: (site: string | null, status: number | null) =>
-      `${site ?? 'O GitHub'} está com problema para enviar esta versão${status ? ` (erro ${status})` : ''}. O NEXUS tentou várias vezes: tente mais tarde ou escolha outra versão.`,
+      `${site ?? 'O GitHub'} está com problema para enviar esta versão${status ? ` (erro ${status})` : ''}. O Edeer Launcher tentou várias vezes: tente mais tarde ou escolha outra versão.`,
     downloadCanceled: 'Download cancelado.',
     downloadIncomplete: 'Download incompleto; tente de novo.'
   },
@@ -172,7 +172,7 @@ export const ptBR: typeof en = {
     folderMissing: (label: string, dir: string) => `${label}: a pasta ${dir} não existe`
   },
   main: {
-    windowTitle: 'NEXUS',
+    windowTitle: 'Edeer Launcher',
     unauthorizedOrigin: 'origem não autorizada',
     invalidArg: (what: string) => `${what} inválido`,
     argCopy: 'cópia',

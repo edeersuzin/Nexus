@@ -265,10 +265,7 @@ export class ProviderManager {
     return this.presetPortsDir ?? this.persisted.portsDir ?? this.defaultPortsDir
   }
   get needsPortsDir(): boolean {
-    if (this.presetPortsDir || this.persisted.portsDir !== null) return false
-    // A default ports folder that already contains a recognized port is an established location.
-    // Do not ask the player to select the same folder again just to update that port.
-    return Object.keys(this.findPorts(this.defaultPortsDir)).length === 0
+    return !this.presetPortsDir && this.persisted.portsDir === null
   }
   private portDir(id: string): string {
     return join(this.portsDir, this.persisted.installed[id]?.dir ?? id)
@@ -417,7 +414,6 @@ export class ProviderManager {
     const show = this.persisted.showPrerelease
     const list: ProviderInfo[] = this.visible.map((c) => {
       const releases = this.usableReleases(c)
-      // A preferência global controla também a detecção de atualizações para todos os ports.
       const latest = latestRelease(releases, show)
       const installed = this.installedOf(c.id)
       return {
@@ -520,14 +516,9 @@ export class ProviderManager {
    * by hand). Recorded ports stay as they are; one being installed or removed right now is left alone.
    */
   private adoptPorts(): void {
-    const found = this.findPorts(this.portsDir)
-    const missing = Object.entries(found).filter(([id]) => !this.installedOf(id) && !this.tasks.has(id))
-    const rememberDefault = !this.presetPortsDir && this.persisted.portsDir === null && Object.keys(found).length > 0
-    if (missing.length === 0 && !rememberDefault) return
-    this.save({
-      ...(rememberDefault ? { portsDir: resolve(this.defaultPortsDir) } : {}),
-      ...(missing.length > 0 ? { installed: { ...this.persisted.installed, ...Object.fromEntries(missing) } } : {})
-    })
+    const missing = Object.entries(this.findPorts(this.portsDir)).filter(([id]) => !this.installedOf(id) && !this.tasks.has(id))
+    if (missing.length === 0) return
+    this.save({ installed: { ...this.persisted.installed, ...Object.fromEntries(missing) } })
     this.emit(true)
   }
 
@@ -1203,7 +1194,7 @@ export class ProviderManager {
       releases = this.usableReleases(c)
     }
     if (this.tasks.has(id)) return
-    // Com versões beta desativadas, nem a instalação por tag pode selecionar uma pre-release.
+    // With beta versions disabled, an explicit tag must not bypass the global preference.
     const includePrerelease = this.persisted.showPrerelease
     const release = tag
       ? releases.find((r) => r.tag === tag && (includePrerelease || !r.prerelease))
