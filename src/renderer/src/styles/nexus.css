@@ -411,3 +411,132 @@ body {
   .ficha__topo { flex-wrap: wrap; }
   .ficha__topo > .cta { width: 100%; }
 }
+
+
+/* ---------- NEXUS layout refinement: preserve the current palette and familiar frame ---------- */
+/* Keep the established shell and colors; refine proportions and make overview tools visible. */
+.catalogo {
+  grid-template-columns: 292px minmax(0, 1fr);
+  background: var(--bg);
+}
+.indice {
+  padding: 12px 10px 8px 14px;
+  gap: 9px;
+  background: transparent;
+}
+.provider {
+  min-height: 62px;
+  border-radius: 10px;
+}
+.ficha {
+  background: transparent;
+}
+.ficha__page {
+  max-width: 1320px;
+  padding: 14px 28px 24px 22px;
+}
+.ficha__topo {
+  gap: 22px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(115,220,224,.045), transparent 42%),
+    linear-gradient(135deg, rgba(240,90,168,.045), transparent 58%),
+    var(--surface);
+  box-shadow: none;
+}
+.ficha__nome { font-size: clamp(28px, 2.5vw, 36px); }
+.sections__top { margin: 10px 2px 12px; }
+.abas { gap: 24px; }
+.aba { min-height: 44px; }
+.portwatch + .overview { margin-top: 12px; }
+.overview {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.overview > .card,
+.overview__saves {
+  min-width: 0;
+}
+.overview .card,
+.overview__saves .card {
+  border-radius: 14px;
+}
+.overview__saves .saves {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.overview__saves .saves__atual,
+.overview__saves .saves__from {
+  padding: 16px 18px;
+}
+.overview__saves .saves__atual .saves__acoes {
+  margin-top: 8px;
+}
+.overview__saves .saves__topo {
+  align-items: flex-start;
+}
+.overview__saves .origem {
+  gap: 8px;
+}
+.overview .versao__texto[data-short] {
+  max-height: none;
+  overflow: visible;
+}
+.overview .versao__notas {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.page-links { margin-top: 8px; }
+
+/* Download screen: retain the existing N progress mark and controls, with a calmer frame. */
+.game {
+  background:
+    radial-gradient(ellipse at 14% 0%, rgba(240,90,168,.055), transparent 36%),
+    radial-gradient(ellipse at 90% 100%, rgba(115,220,224,.045), transparent 34%),
+    var(--bg);
+}
+.game__page {
+  max-width: 1320px;
+  padding: 20px 38px 28px;
+}
+.start__top,
+.run__top {
+  border-radius: 18px;
+  border-color: rgba(168,146,192,.14);
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(115,220,224,.065), transparent 40%),
+    radial-gradient(ellipse at 0% 100%, rgba(240,90,168,.07), transparent 42%),
+    var(--surface);
+  box-shadow: 0 14px 38px rgba(0,0,0,.16);
+}
+.start__top { padding: 24px 30px; }
+.run__top {
+  grid-template-columns: 190px minmax(0,1fr) 220px;
+  gap: 24px;
+  padding: 22px 28px;
+}
+.run__top > svg { width: 170px; height: 132px; }
+.numero-grande {
+  color: var(--text);
+  text-shadow: none;
+}
+.linha-tempo__preenchimento {
+  background: linear-gradient(90deg, var(--vice-pink), var(--vice-violet), var(--vice-turquoise));
+}
+.game .card {
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+@media (max-width: 1050px) {
+  .catalogo { grid-template-columns: 260px minmax(0,1fr); }
+  .ficha__page { padding: 14px 20px 22px; }
+  .overview { grid-template-columns: minmax(0,1fr); }
+  .overview__saves .saves { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 720px) {
+  .catalogo { grid-template-columns: 1fr; }
+  .game__page { padding: 14px 16px 22px; }
+  .run__top { grid-template-columns: 84px minmax(0,1fr); }
+}
