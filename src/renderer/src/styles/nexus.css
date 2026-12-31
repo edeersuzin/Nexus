@@ -540,3 +540,177 @@ body {
   .game__page { padding: 14px 16px 22px; }
   .run__top { grid-template-columns: 84px minmax(0,1fr); }
 }
+
+/* ---------- Port detail page: editorial layout inspired by the reference ---------- */
+/* Presentation only: all existing tabs, controls and actions remain untouched. */
+.catalogo {
+  grid-template-columns: 292px minmax(0, 1fr);
+}
+.ficha__page {
+  max-width: 1480px;
+  padding: 22px 34px 32px;
+}
+.ficha__topo {
+  min-height: 176px;
+  gap: 24px;
+  padding: 22px 24px;
+  border: 1px solid rgba(168,146,192,.17);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(115,220,224,.075), transparent 42%),
+    radial-gradient(ellipse at 0% 100%, rgba(240,90,168,.075), transparent 44%),
+    linear-gradient(135deg, rgba(255,255,255,.025), transparent 58%),
+    var(--surface);
+  box-shadow: 0 14px 36px rgba(0,0,0,.15), inset 0 1px rgba(255,255,255,.025);
+}
+.ficha__topo > .port-icon {
+  flex: none;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,.28));
+}
+.ficha__titulo { align-self: center; }
+.ficha__nome {
+  font-size: clamp(30px, 2.6vw, 40px);
+  letter-spacing: -.045em;
+}
+.ficha__status { margin-top: 8px; }
+.ficha__descricao {
+  max-width: 760px;
+  margin-top: 10px;
+  color: var(--text-2);
+}
+.ficha__topo .page-action {
+  width: 224px;
+  gap: 9px;
+}
+.ficha__topo .page-action .cta {
+  min-height: 58px;
+  border-radius: 13px;
+  font-size: 18px;
+}
+.ficha__topo .page-action .botao {
+  min-height: 42px;
+  border-radius: 11px;
+}
+.ficha__reserva,
+.ficha__erro { margin-left: 2px; margin-right: 2px; }
+
+.portwatch {
+  margin-top: 18px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  border-color: rgba(168,146,192,.16);
+  background:
+    linear-gradient(105deg, rgba(146,118,223,.055), transparent 55%),
+    var(--surface);
+}
+.portwatch__pick { margin-bottom: 12px; }
+.facts {
+  gap: 14px 0;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+}
+.fact {
+  padding: 2px 18px;
+}
+.fact:first-child { padding-left: 0; }
+.fact + .fact { border-left: 1px solid rgba(168,146,192,.13); }
+.fact dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.fact dd { gap: 5px; }
+.fact dd > strong { font-size: 22px; letter-spacing: -.025em; }
+.fact dd .nota { font-size: 11px; line-height: 1.4; }
+
+.sections__top {
+  margin: 22px 2px 16px;
+  padding: 0 2px;
+  border-bottom: 1px solid rgba(168,146,192,.14);
+}
+.abas { gap: 28px; }
+.aba {
+  min-height: 48px;
+  padding: 0 2px;
+  color: var(--text-3);
+  font-weight: 600;
+}
+.aba[aria-selected='true'] {
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--vice-pink);
+}
+.open-with {
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.018);
+}
+
+.overview {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: 16px;
+}
+.overview > .card,
+.overview__saves .card,
+.overview .summary {
+  border-radius: 16px;
+}
+.overview > .card {
+  min-height: 100%;
+  padding: 20px 22px;
+}
+.overview .card__top { margin-top: 0; margin-bottom: 14px; }
+.overview .card__title { font-size: 16px; }
+.overview__saves .saves {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.overview__saves .saves__atual,
+.overview__saves .saves__from { border-radius: 15px; }
+.overview .summary { padding: 18px 20px; }
+.overview .summary__row { min-height: 48px; }
+.overview .summary__row + .summary__row {
+  padding-top: 10px;
+  border-top: 1px solid rgba(168,146,192,.12);
+}
+.overview .versao__notas {
+  max-height: 320px;
+  overflow: auto;
+  padding-right: 6px;
+}
+.page-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(168,146,192,.12);
+  border-radius: 14px;
+  background: rgba(255,255,255,.018);
+}
+.page-links .botao-texto {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+}
+.page-links .botao-texto:hover { background: rgba(115,220,224,.07); }
+
+@media (max-width: 1180px) {
+  .catalogo { grid-template-columns: 260px minmax(0, 1fr); }
+  .ficha__page { padding: 18px 22px 28px; }
+  .ficha__topo { gap: 18px; padding: 18px; }
+  .ficha__topo .page-action { width: 194px; }
+  .overview { grid-template-columns: minmax(0, 1fr); }
+  .overview__saves .saves { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .ficha__page { padding: 14px 16px 22px; }
+  .ficha__topo { gap: 14px; padding: 16px; }
+  .ficha__topo .page-action { width: 100%; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact { padding: 8px 10px; }
+  .fact:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .fact:nth-child(even) { border-left: 1px solid rgba(168,146,192,.13); }
+  .sections__top { align-items: flex-start; }
+  .abas { gap: 18px; overflow-x: auto; max-width: 100%; }
+  .page-links { flex-wrap: wrap; }
+}
