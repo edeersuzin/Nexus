@@ -57,7 +57,7 @@ const groups = [
 ]
 
 export function ChangelogPopup({ version, from, changelogs }: { version: string; from: string; changelogs: { version: string; notes: string }[] }): React.JSX.Element | null {
-  const key = STORAGE_KEY + ':' + version
+  const key = `${STORAGE_KEY}:${from}:${version}`
   const [open, setOpen] = useState(() => {
     try { return localStorage.getItem(key) !== '1' } catch { return true }
   })
