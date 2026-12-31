@@ -179,7 +179,7 @@ async function boot(): Promise<void> {
   handle('state:get', () => fullState())
   handle('download:start', async () => {
     // Instalar: primeiro pergunta a pasta; o download só começa depois da escolha
-    if (manager.phaseNow === 'idle' && !manager.presetInstallDir) {
+    if (manager.phaseNow === 'idle' && !manager.presetInstallDir && !manager.hasChosenInstallDir) {
       const dir = await askInstallDir()
       if (!dir) return
     }

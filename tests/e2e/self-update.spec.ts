@@ -14,18 +14,18 @@ import { _electron as electron, expect, test } from '@playwright/test'
 const root = mkdtempSync(join(tmpdir(), 'ignite-update-'))
 const pkg = join(root, 'pkg')
 mkdirSync(join(pkg, 'resources'), { recursive: true })
-writeFileSync(join(pkg, 'EdeerLauncher.exe'), 'exe 0.2.0')
+writeFileSync(join(pkg, 'NEXUS.exe'), 'exe 0.2.0')
 writeFileSync(join(pkg, 'resources', 'versao.txt'), '0.2.0')
-const zipName = 'EdeerLauncher-0.2.0-win-x64.zip'
+const zipName = 'NEXUS-0.2.0-win-x64.zip'
 const zip = join(root, zipName)
 // o electron-builder põe os arquivos direto na raiz do zip
-execFileSync(join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe'), ['-a', '-c', '-f', zip, '-C', pkg, 'EdeerLauncher.exe', 'resources'])
+execFileSync(join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe'), ['-a', '-c', '-f', zip, '-C', pkg, 'NEXUS.exe', 'resources'])
 const sha = createHash('sha256').update(readFileSync(zip)).digest('hex')
 
 // pasta "instalada" do launcher (a que será atualizada)
-const target = join(root, 'Ignite')
+const target = join(root, 'NEXUS')
 mkdirSync(join(target, 'data'), { recursive: true })
-writeFileSync(join(target, 'EdeerLauncher.exe'), 'exe 0.1.0')
+writeFileSync(join(target, 'NEXUS.exe'), 'exe 0.1.0')
 writeFileSync(join(target, 'data', 'launcher-state.json'), '{"fica":true}')
 
 let base = ''
@@ -35,7 +35,7 @@ test.beforeAll(async () => {
   server = createServer((req, res) => {
     const url = req.url ?? ''
     pedidos.push(url)
-    if (url.startsWith('/repos/SEU-USUARIO/EdeerLauncher/releases')) {
+    if (url.startsWith('/repos/edeersuzin/Nexus/releases')) {
       res.writeHead(200, { 'content-type': 'application/json' })
       const rel = (tag: string, pre: boolean, assets: object[]): object => ({
         tag_name: tag,
@@ -44,12 +44,12 @@ test.beforeAll(async () => {
         draft: false,
         published_at: '2026-12-10T00:00:00Z',
         body: '',
-        html_url: `https://github.com/SEU-USUARIO/EdeerLauncher/releases/tag/${tag}`,
+        html_url: `https://github.com/edeersuzin/Nexus/releases/tag/${tag}`,
         assets
       })
       return res.end(
         JSON.stringify([
-          rel('v0.3.0-beta.1', true, [{ name: 'EdeerLauncher-0.3.0-beta.1-win-x64.zip', browser_download_url: `${base}/dl/nao-baixar.zip`, size: 1 }]),
+          rel('v0.3.0-beta.1', true, [{ name: 'NEXUS-0.3.0-beta.1-win-x64.zip', browser_download_url: `${base}/dl/nao-baixar.zip`, size: 1 }]),
           rel('v0.2.0', false, [
             { name: zipName, browser_download_url: `${base}/dl/${zipName}`, size: readFileSync(zip).length },
             { name: `${zipName}.sha256`, browser_download_url: `${base}/dl/${zipName}.sha256`, size: 90 }
@@ -90,7 +90,7 @@ test('auto update: ao abrir, baixa a versão nova e reinicia sozinho, sem mexer 
   const result = join(userData, 'update', 'result.json')
   await expect.poll(() => existsSync(result), { timeout: 30_000 }).toBe(true)
   expect(JSON.parse(readFileSync(result, 'utf8').replace(/^\uFEFF/, ''))).toMatchObject({ ok: true, from: '0.1.0', to: '0.2.0' })
-  expect(readFileSync(join(target, 'EdeerLauncher.exe'), 'utf8')).toBe('exe 0.2.0')
+  expect(readFileSync(join(target, 'NEXUS.exe'), 'utf8')).toBe('exe 0.2.0')
   expect(readFileSync(join(target, 'resources', 'versao.txt'), 'utf8')).toBe('0.2.0')
   expect(readFileSync(join(target, 'data', 'launcher-state.json'), 'utf8')).toContain('"fica":true')
 

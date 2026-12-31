@@ -126,6 +126,11 @@ export class DownloadManager {
     return !app.isPackaged && process.env.LAUNCHER_INSTALL_DIR ? process.env.LAUNCHER_INSTALL_DIR : null
   }
 
+  /** True after the player explicitly chose an installation folder. */
+  get hasChosenInstallDir(): boolean {
+    return this.persisted.installDir !== null
+  }
+
   get phaseNow(): Phase {
     return this.phase
   }
