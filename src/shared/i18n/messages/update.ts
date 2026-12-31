@@ -1,13 +1,13 @@
 /** Textos: atualização do próprio launcher. `ptBR` precisa ter as mesmas chaves e parâmetros que `en`. */
 export const en = {
-  section: 'Edeer Launcher updates',
+  section: 'NEXUS updates',
   version: (v: string) => `Version ${v}`,
   devBuild: 'Updates only run in the portable build.',
   upToDate: 'You have the latest version.',
   checking: 'Checking for a new version…',
-  downloading: (v: string, pct: string | null) => `Downloading Edeer Launcher ${v}${pct ? ` (${pct})` : ''}…`,
-  autoUpdating: (v: string, pct: string | null) => `Updating Edeer Launcher to ${v}${pct ? ` (${pct})` : ''}… It restarts on its own when done.`,
-  ready: (v: string) => `Edeer Launcher ${v} is ready. It installs when you restart.`,
+  downloading: (v: string, pct: string | null) => `Downloading NEXUS ${v}${pct ? ` (${pct})` : ''}…`,
+  autoUpdating: (v: string, pct: string | null) => `Updating NEXUS to ${v}${pct ? ` (${pct})` : ''}… It restarts on its own when done.`,
+  ready: (v: string) => `NEXUS ${v} is ready. It installs when you restart.`,
   updated: (from: string, to: string) => `Updated from ${from} to ${to}.`,
   checkedAgo: (when: string) => `Checked ${when}.`,
   checkNow: 'Check for updates',
@@ -15,7 +15,7 @@ export const en = {
   releaseNotes: "What's new",
   // erros
   failed: (msg: string) => `Couldn't update: ${msg}`,
-  folderReadOnly: (dir: string) => `Edeer Launcher can't write to its own folder (${dir}). Move it to a folder you can write to, or download the new version from GitHub.`,
+  folderReadOnly: (dir: string) => `NEXUS can't write to its own folder (${dir}). Move it to a folder you can write to, or download the new version from GitHub.`,
   lowSpace: (needed: string, free: string) => `not enough space: needs ${needed}, ${free} free.`,
   noExe: (exe: string) => `the package doesn't contain ${exe}.`,
   checksumMismatch: 'the downloaded file is corrupted (SHA-256 doesn\'t match). It will download again next time.',
@@ -25,14 +25,14 @@ export const en = {
 }
 
 export const ptBR: typeof en = {
-  section: 'Atualizações do Edeer Launcher',
+  section: 'Atualizações do NEXUS',
   version: (v: string) => `Versão ${v}`,
   devBuild: 'A atualização só funciona no portable.',
   upToDate: 'Você está na versão mais nova.',
   checking: 'Procurando versão nova…',
-  downloading: (v: string, pct: string | null) => `Baixando o Edeer Launcher ${v}${pct ? ` (${pct})` : ''}…`,
-  autoUpdating: (v: string, pct: string | null) => `Atualizando o Edeer Launcher para a ${v}${pct ? ` (${pct})` : ''}… Ele reinicia sozinho ao terminar.`,
-  ready: (v: string) => `O Edeer Launcher ${v} está pronto. Ele é instalado quando você reiniciar.`,
+  downloading: (v: string, pct: string | null) => `Baixando o NEXUS ${v}${pct ? ` (${pct})` : ''}…`,
+  autoUpdating: (v: string, pct: string | null) => `Atualizando o NEXUS para a ${v}${pct ? ` (${pct})` : ''}… Ele reinicia sozinho ao terminar.`,
+  ready: (v: string) => `O NEXUS ${v} está pronto. Ele é instalado quando você reiniciar.`,
   updated: (from: string, to: string) => `Atualizado da ${from} para a ${to}.`,
   checkedAgo: (when: string) => `Conferido ${when}.`,
   checkNow: 'Procurar atualização',
@@ -40,7 +40,7 @@ export const ptBR: typeof en = {
   releaseNotes: 'Novidades',
   failed: (msg: string) => `Não deu para atualizar: ${msg}`,
   folderReadOnly: (dir: string) =>
-    `O Edeer Launcher não consegue gravar na própria pasta (${dir}). Mova-o para uma pasta onde você pode gravar, ou baixe a versão nova no GitHub.`,
+    `O NEXUS não consegue gravar na própria pasta (${dir}). Mova-o para uma pasta onde você pode gravar, ou baixe a versão nova no GitHub.`,
   lowSpace: (needed: string, free: string) => `falta espaço: precisa de ${needed}, há ${free} livres.`,
   noExe: (exe: string) => `o pacote não tem o ${exe}.`,
   checksumMismatch: 'o arquivo baixado veio corrompido (o SHA-256 não confere). Ele será baixado de novo na próxima vez.',

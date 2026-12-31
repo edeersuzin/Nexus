@@ -1,6 +1,6 @@
 # Publicar uma versão do NEXUS (auto update)
 
-O NEXUS portable se atualiza sozinho pelas **releases do GitHub** de `SEU-USUARIO/NEXUS`
+O NEXUS portable se atualiza sozinho pelas **releases do GitHub** de `edeersuzin/Nexus`
 (constante `UPDATE_REPO` em `src/main/self-update/plan.ts`).
 
 ## Como funciona para o jogador
@@ -35,7 +35,7 @@ Não atualiza: em `pnpm dev` (só no build), com o launcher numa pasta sem permi
    e anexe **os dois arquivos**:
 
    ```powershell
-   gh release create v0.2.0 dist\NEXUS-0.2.0-win-x64.zip dist\NEXUS-0.2.0-win-x64.zip.sha256 --repo SEU-USUARIO/NEXUS --title "NEXUS 0.2.0" --notes "O que mudou..."
+   gh release create v0.2.0 dist\NEXUS-0.2.0-win-x64.zip dist\NEXUS-0.2.0-win-x64.zip.sha256 --repo edeersuzin/Nexus --title "NEXUS 0.2.0" --notes "O que mudou..."
    ```
 
 4. Em até 6 h (ou na próxima abertura) os launchers abertos baixam e oferecem a atualização.
