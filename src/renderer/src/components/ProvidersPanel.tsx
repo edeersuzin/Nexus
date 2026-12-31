@@ -562,32 +562,38 @@ function Overview({
               </button>
             )}
           </div>
-          {tag ? <Notas text={notes ? (notes[tag] ?? '') : undefined} /> : <NoVersions p={p} />}
+          {tag ? <Notas text={notes ? (notes[tag] ?? '') : undefined} short /> : <NoVersions p={p} />}
         </section>
         {p.installed ? (
-          <>
-            {p.hasSaves && (
-              <div className="overview__saves">
-                <SavesView p={p} saves={saves} />
-              </div>
-            )}
-            {(p.hasGraphics || p.optiscaler) && (
-              <section className="card summary">
-                {p.hasGraphics && (
-                  <div className="summary__row">
-                    <div>
-                      <strong>{t.graphics}</strong>
-                      <p className="nota">{t.graphicsRow}</p>
-                    </div>
-                    <button className="botao-texto link" onClick={() => setTab('graphics')}>
-                      {t.adjust}
-                    </button>
+          (p.hasSaves || p.hasGraphics || p.optiscaler) && (
+            <section className="card summary">
+              {p.hasSaves && (
+                <div className="summary__row">
+                  <div>
+                    <strong>{t.saves}</strong>
+                    <p className="nota">
+                      {current ? [t.files(current.files), savedAt ? t.savedOn(formatDateTime(savedAt)) : null].filter(Boolean).join(', ') : t.noSavesYet}
+                    </p>
                   </div>
-                )}
-                <OptiScalerRow p={p} />
-              </section>
-            )}
-          </>
+                  <button className="botao-texto link" onClick={() => setTab('saves')}>
+                    {t.seeSaves}
+                  </button>
+                </div>
+              )}
+              {p.hasGraphics && (
+                <div className="summary__row">
+                  <div>
+                    <strong>{t.graphics}</strong>
+                    <p className="nota">{t.graphicsRow}</p>
+                  </div>
+                  <button className="botao-texto link" onClick={() => setTab('graphics')}>
+                    {t.adjust}
+                  </button>
+                </div>
+              )}
+              <OptiScalerRow p={p} />
+            </section>
+          )
         ) : (
           <section className="card">
             <h3 className="card__title">{t.beforeInstall}</h3>
