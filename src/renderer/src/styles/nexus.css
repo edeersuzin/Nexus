@@ -541,176 +541,250 @@ body {
   .run__top { grid-template-columns: 84px minmax(0,1fr); }
 }
 
-/* ---------- Port detail page: editorial layout inspired by the reference ---------- */
-/* Presentation only: all existing tabs, controls and actions remain untouched. */
+
+/* ---------- Port details: layout matched to the supplied reference ---------- */
+/* Keep the existing React structure and actions; this is a visual-only layout pass. */
 .catalogo {
   grid-template-columns: 292px minmax(0, 1fr);
+  background: #090910;
+}
+.ficha {
+  background: #090910;
 }
 .ficha__page {
-  max-width: 1480px;
-  padding: 22px 34px 32px;
+  max-width: none;
+  padding: 24px 30px 22px 24px;
 }
+
+/* Compact, open header: icon + title on the left, Play/update on the right. */
 .ficha__topo {
-  min-height: 176px;
-  gap: 24px;
-  padding: 22px 24px;
-  border: 1px solid rgba(168,146,192,.17);
-  border-radius: 18px;
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(115,220,224,.075), transparent 42%),
-    radial-gradient(ellipse at 0% 100%, rgba(240,90,168,.075), transparent 44%),
-    linear-gradient(135deg, rgba(255,255,255,.025), transparent 58%),
-    var(--surface);
-  box-shadow: 0 14px 36px rgba(0,0,0,.15), inset 0 1px rgba(255,255,255,.025);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 126px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .ficha__topo > .port-icon {
   flex: none;
-  filter: drop-shadow(0 8px 18px rgba(0,0,0,.28));
+  filter: none;
 }
-.ficha__titulo { align-self: center; }
+.ficha__titulo {
+  flex: 1;
+  min-width: 0;
+}
 .ficha__nome {
-  font-size: clamp(30px, 2.6vw, 40px);
-  letter-spacing: -.045em;
+  font-size: clamp(28px, 2.7vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -.04em;
 }
-.ficha__status { margin-top: 8px; }
+.ficha__status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 5px;
+}
 .ficha__descricao {
   max-width: 760px;
-  margin-top: 10px;
-  color: var(--text-2);
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.4;
 }
 .ficha__topo .page-action {
-  width: 224px;
-  gap: 9px;
+  flex: none;
+  width: 212px;
+  gap: 7px;
 }
 .ficha__topo .page-action .cta {
-  min-height: 58px;
-  border-radius: 13px;
-  font-size: 18px;
+  min-height: 52px;
+  border-radius: 12px;
+  font-size: 16px;
 }
 .ficha__topo .page-action .botao {
-  min-height: 42px;
-  border-radius: 11px;
+  min-height: 38px;
+  border-radius: 10px;
+  font-size: 12px;
 }
-.ficha__reserva,
-.ficha__erro { margin-left: 2px; margin-right: 2px; }
-
-.portwatch {
-  margin-top: 18px;
-  padding: 18px 22px;
-  border-radius: 16px;
-  border-color: rgba(168,146,192,.16);
-  background:
-    linear-gradient(105deg, rgba(146,118,223,.055), transparent 55%),
-    var(--surface);
-}
-.portwatch__pick { margin-bottom: 12px; }
-.facts {
-  gap: 14px 0;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-}
-.fact {
-  padding: 2px 18px;
-}
-.fact:first-child { padding-left: 0; }
-.fact + .fact { border-left: 1px solid rgba(168,146,192,.13); }
-.fact dt {
+.ficha__topo .page-action .nota {
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .055em;
-  text-transform: uppercase;
+  text-align: center;
 }
-.fact dd { gap: 5px; }
-.fact dd > strong { font-size: 22px; letter-spacing: -.025em; }
-.fact dd .nota { font-size: 11px; line-height: 1.4; }
 
+/* The open-with selector stays on the far right of the tab row, like the reference. */
 .sections__top {
-  margin: 22px 2px 16px;
-  padding: 0 2px;
-  border-bottom: 1px solid rgba(168,146,192,.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 14px 0 16px;
 }
-.abas { gap: 28px; }
+.abas {
+  flex: 1;
+  min-width: 0;
+  gap: 26px;
+}
 .aba {
-  min-height: 48px;
-  padding: 0 2px;
-  color: var(--text-3);
-  font-weight: 600;
-}
-.aba[aria-selected='true'] {
-  color: var(--text);
-  box-shadow: inset 0 -2px 0 var(--vice-pink);
+  min-height: 42px;
+  font-size: 13px;
 }
 .open-with {
-  margin-bottom: 8px;
-  border-radius: 10px;
-  background: rgba(255,255,255,.018);
+  flex: none;
+  max-width: 48%;
+  margin: 0;
+  border: 0;
+  border-radius: 11px;
+  background: rgba(25, 20, 34, .92);
 }
 
+/* PortWatch is one wide performance strip with compact columns. */
+.portwatch {
+  margin: 0 0 14px;
+  padding: 16px 20px;
+  border: 1px solid rgba(168,146,192,.12);
+  border-radius: 16px;
+  background: #15111e;
+  box-shadow: none;
+}
+.portwatch__pick { margin: 0 0 10px; }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px 20px;
+}
+.fact {
+  min-width: 0;
+  padding: 0;
+  border: 0 !important;
+}
+.fact dt {
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: #a69caf;
+}
+.fact dd { gap: 4px; }
+.fact dd > strong {
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.fact dd .nota {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.fact__bar {
+  max-width: 100%;
+  height: 5px;
+  margin-top: 4px;
+}
+
+/* Lower half: release notes on the left; saves and graphics stacked on the right. */
 .overview {
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-  gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
 }
 .overview > .card,
 .overview__saves .card,
-.overview .summary {
-  border-radius: 16px;
+.overview > .summary {
+  min-width: 0;
+  padding: 17px 19px;
+  border: 1px solid rgba(168,146,192,.11);
+  border-radius: 15px;
+  background: #15111e;
+  box-shadow: none;
 }
-.overview > .card {
-  min-height: 100%;
-  padding: 20px 22px;
+.overview > .card:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 2;
 }
-.overview .card__top { margin-top: 0; margin-bottom: 14px; }
-.overview .card__title { font-size: 16px; }
+.overview__saves {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
 .overview__saves .saves {
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 0;
 }
 .overview__saves .saves__atual,
-.overview__saves .saves__from { border-radius: 15px; }
-.overview .summary { padding: 18px 20px; }
-.overview .summary__row { min-height: 48px; }
+.overview__saves .saves__from {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.overview__saves .saves__from { margin-top: 10px; }
+.overview > .summary {
+  grid-column: 2;
+  grid-row: 2;
+  gap: 9px;
+}
+.overview .summary__row {
+  min-height: 34px;
+  padding: 0;
+}
 .overview .summary__row + .summary__row {
-  padding-top: 10px;
   border-top: 1px solid rgba(168,146,192,.12);
 }
+.overview .card__top {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.overview .card__title { font-size: 14px; }
 .overview .versao__notas {
-  max-height: 320px;
+  max-height: 190px;
   overflow: auto;
-  padding-right: 6px;
+  padding-right: 5px;
 }
 .page-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin: 16px 0 0;
-  padding: 12px 14px;
-  border: 1px solid rgba(168,146,192,.12);
-  border-radius: 14px;
-  background: rgba(255,255,255,.018);
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 .page-links .botao-texto {
-  min-height: 34px;
-  padding: 0 10px;
-  border-radius: 8px;
+  min-height: 30px;
+  padding: 0;
+  font-size: 12px;
+  color: var(--text-3);
 }
-.page-links .botao-texto:hover { background: rgba(115,220,224,.07); }
+.page-links .botao-texto:hover { color: var(--vice-turquoise); }
 
-@media (max-width: 1180px) {
-  .catalogo { grid-template-columns: 260px minmax(0, 1fr); }
-  .ficha__page { padding: 18px 22px 28px; }
-  .ficha__topo { gap: 18px; padding: 18px; }
-  .ficha__topo .page-action { width: 194px; }
-  .overview { grid-template-columns: minmax(0, 1fr); }
-  .overview__saves .saves { grid-template-columns: minmax(0, 1fr); }
+/* Error/save prompts remain visible without changing their actions. */
+.ficha__reserva,
+.ficha__erro { margin-top: 10px; }
+
+@media (max-width: 1100px) {
+  .ficha__page { padding: 18px 22px 22px; }
+  .ficha__topo { gap: 14px; }
+  .ficha__topo .page-action { width: 184px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .ficha__page { padding: 14px 16px 22px; }
-  .ficha__topo { gap: 14px; padding: 16px; }
+  .catalogo { grid-template-columns: 1fr; }
+  .ficha__page { padding: 16px; }
+  .ficha__topo { flex-wrap: wrap; }
   .ficha__topo .page-action { width: 100%; }
+  .sections__top { align-items: flex-start; flex-direction: column; }
+  .abas { width: 100%; overflow-x: auto; }
+  .open-with { max-width: 100%; width: 100%; }
+  .overview { grid-template-columns: minmax(0, 1fr); }
+  .overview > .card:first-child,
+  .overview__saves,
+  .overview > .summary {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .overview .versao__notas { max-height: 260px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fact { padding: 8px 10px; }
-  .fact:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .fact:nth-child(even) { border-left: 1px solid rgba(168,146,192,.13); }
-  .sections__top { align-items: flex-start; }
-  .abas { gap: 18px; overflow-x: auto; max-width: 100%; }
-  .page-links { flex-wrap: wrap; }
 }
