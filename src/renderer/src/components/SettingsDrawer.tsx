@@ -101,6 +101,20 @@ export function SettingsDrawer({ state }: { state: LauncherState }): React.JSX.E
           </section>
         )}
 
+        {state.providers.list.length > 0 && (
+          <section className="gaveta__grupo">
+            <label className="caixa">
+              <input
+                type="checkbox"
+                checked={state.providers.showPrerelease}
+                onChange={(e) => void act('provider:setPrerelease', e.target.checked)}
+              />
+              {t.launcher.showBetaPorts}
+            </label>
+            <p className="nota">{t.launcher.showBetaPortsNote}</p>
+          </section>
+        )}
+
         <section className="gaveta__grupo">
           <label className="rotulo" htmlFor="limite">
             {t.launcher.speedLimit}
