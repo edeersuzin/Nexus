@@ -1,9 +1,9 @@
 {
   "name": "nexus-launcher",
   "productName": "NEXUS",
-  "version": "0.1.0",
+  "version": "1.0.6",
   "description": "NEXUS — modern game launcher with a Vice City-inspired identity.",
-  "homepage": "",
+  "homepage": "https://github.com/edeersuzin/Nexus",
   "private": true,
   "main": "./out/main/index.js",
   "author": "Edeer",
