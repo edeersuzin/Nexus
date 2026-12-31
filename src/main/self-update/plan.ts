@@ -6,7 +6,7 @@ import { matchAsset } from '../providers/config'
 import type { ReleaseAsset, ReleaseInfo } from '../providers/releases'
 
 /** Repositório com as releases do launcher. */
-export const UPDATE_REPO = 'SEU-USUARIO/NEXUS'
+export const UPDATE_REPO = 'edeersuzin/Nexus'
 
 /** O zip que o electron-builder gera (win.artifactName no electron-builder.yml). */
 export const UPDATE_ASSET = 'NEXUS-*-win-x64.zip'
@@ -17,7 +17,7 @@ export const UPDATE_EXE = 'NEXUS.exe'
 type Version = { core: number[]; pre: string[] }
 
 function parseVersion(v: string): Version | null {
-  const m = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+.*)?$/.exec(v.trim())
+  const m = /^v?\.?((?:\d+))\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+.*)?$/.exec(v.trim())
   if (!m) return null
   return { core: [Number(m[1]), Number(m[2]), Number(m[3])], pre: m[4] ? m[4].split('.') : [] }
 }
@@ -86,7 +86,7 @@ export function pickUpdate(releases: ReleaseInfo[], current: string): UpdatePick
   let best: UpdatePick | null = null
   for (const release of releases) {
     if (release.prerelease) continue
-    const version = release.tag.replace(/^v/i, '')
+    const version = release.tag.replace(/^v\.?/i, '')
     if (!parseVersion(version) || compareVersions(version, current) <= 0) continue
     if (best && compareVersions(version, best.version) <= 0) continue
     const asset = release.assets.find((a) => matchAsset(UPDATE_ASSET, a.name))

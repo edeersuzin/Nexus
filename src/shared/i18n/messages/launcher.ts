@@ -42,7 +42,7 @@ export const en = {
   diskGame: (size: string) => `The game: ${size}`,
   diskLeft: (size: string) => `Left after it: ${size}`,
   diskShort: (size: string) => `Not enough room: ${size} missing`,
-  canMinimize: 'You can minimize Edeer Launcher: the download keeps going.',
+  canMinimize: 'You can minimize NEXUS: the download keeps going.',
   timeLeft: (eta: string) => `Time left: ${eta}`,
   bytesLeft: (size: string) => `${size} to go`,
   stopped: 'Stopped',
@@ -109,16 +109,16 @@ export const en = {
   speedLimitNote: 'Applies right away, even mid-download.',
   showBetaPorts: 'Show Beta versions of ports',
   showBetaPortsNote: 'When enabled, pre-release versions also appear in the ports catalog and can be installed.',
-  closeOnPlay: 'Close Edeer Launcher when you play',
-  closeOnPlayNote: 'Unchecked, Edeer Launcher just minimizes while you play.',
+  closeOnPlay: 'Close NEXUS when you play',
+  closeOnPlayNote: 'Unchecked, NEXUS just minimizes while you play.',
   credits: 'Credits',
   aria2Note: 'Downloads handled by aria2 (GPLv2), run as a separate process.',
   supportLink: 'Continue',
-  supportTitle: 'About Edeer Launcher',
-  supportBody: 'Edeer Launcher brings game downloads, ports, saves and graphics profiles together.',
+  supportTitle: 'About NEXUS',
+  supportBody: 'NEXUS brings game downloads, ports, saves and graphics profiles together.',
   supportLater: 'Maybe later',
   disclaimer:
-    "Edeer Launcher does not host, store or share any game files. Not in this repository, not in its releases, not on any server of ours. Edeer Launcher is only an indexer and a download automator: it lists what's available and automates the download and installation steps on the user's own PC, from sources the user provides. What is downloaded, from where, and whether the user has the right to do so is entirely the user's own responsibility and risk."
+    "NEXUS does not host, store or share any game files. Not in this repository, not in its releases, not on any server of ours. NEXUS is only an indexer and a download automator: it lists what's available and automates the download and installation steps on the user's own PC, from sources the user provides. What is downloaded, from where, and whether the user has the right to do so is entirely the user's own responsibility and risk."
 }
 
 export const ptBR: typeof en = {
@@ -162,7 +162,7 @@ export const ptBR: typeof en = {
   diskGame: (size: string) => `O jogo: ${size}`,
   diskLeft: (size: string) => `Sobram: ${size}`,
   diskShort: (size: string) => `Falta espaço: ${size}`,
-  canMinimize: 'Pode minimizar o Edeer Launcher: o download continua.',
+  canMinimize: 'Pode minimizar o NEXUS: o download continua.',
   timeLeft: (eta: string) => `Tempo restante: ${eta}`,
   bytesLeft: (size: string) => `Faltam ${size}`,
   stopped: 'Parado',
@@ -225,14 +225,14 @@ export const ptBR: typeof en = {
   speedLimitNote: 'Vale na hora, inclusive com o download em andamento.',
   showBetaPorts: 'Mostrar versões Beta dos ports',
   showBetaPortsNote: 'Quando ativado, versões de teste também aparecem no catálogo e podem ser instaladas.',
-  closeOnPlay: 'Fechar o Edeer Launcher ao jogar',
-  closeOnPlayNote: 'Desmarcado, o Edeer Launcher só minimiza enquanto você joga.',
+  closeOnPlay: 'Fechar o NEXUS ao jogar',
+  closeOnPlayNote: 'Desmarcado, o NEXUS só minimiza enquanto você joga.',
   credits: 'Créditos',
   aria2Note: 'Download por aria2 (GPLv2), executado como processo separado.',
   supportLink: 'Continuar',
-  supportTitle: 'Sobre o Edeer Launcher',
-  supportBody: 'O Edeer Launcher reúne downloads, ports, saves e perfis gráficos em um só lugar.',
+  supportTitle: 'Sobre o NEXUS',
+  supportBody: 'O NEXUS reúne downloads, ports, saves e perfis gráficos em um só lugar.',
   supportLater: 'Agora não',
   disclaimer:
-    'O Edeer Launcher não hospeda, armazena nem compartilha nenhum arquivo do jogo. Nem neste repositório, nem nas releases, nem em qualquer servidor nosso. O Edeer Launcher é apenas um indexador e um automatizador de download: ele lista o que está disponível e automatiza as etapas de download e instalação no PC do próprio usuário, a partir de fontes fornecidas pelo usuário. O que é baixado, de onde, e se o usuário tem o direito de fazê-lo é de inteira responsabilidade e risco do usuário.'
+    'O NEXUS não hospeda, armazena nem compartilha nenhum arquivo do jogo. Nem neste repositório, nem nas releases, nem em qualquer servidor nosso. O NEXUS é apenas um indexador e um automatizador de download: ele lista o que está disponível e automatiza as etapas de download e instalação no PC do próprio usuário, a partir de fontes fornecidas pelo usuário. O que é baixado, de onde, e se o usuário tem o direito de fazê-lo é de inteira responsabilidade e risco do usuário.'
 }

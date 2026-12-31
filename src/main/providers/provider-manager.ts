@@ -82,6 +82,8 @@ interface InstalledInfo {
 interface Persisted {
   portsDir: string | null
   showPrerelease: boolean
+  /** distinguishes the new global beta default from legacy state files */
+  prereleasePreferenceSet?: boolean
   selected: string | null
   /** port to install once the game is ready */
   queued?: string | null
@@ -216,7 +218,14 @@ export class ProviderManager {
 
   constructor(private readonly hooks: ProviderHooks) {
     this.saves = new SaveStore(join(app.getPath('userData'), 'saves'))
-    this.persisted = readJson<Persisted>(this.stateFile, { portsDir: null, showPrerelease: false, selected: null, installed: {}, graphicsAuto: false })
+    this.persisted = readJson<Persisted>(this.stateFile, { portsDir: null, showPrerelease: true, prereleasePreferenceSet: true, selected: null, installed: {}, graphicsAuto: false })
+    // Enable beta releases globally for existing installations once. From then on, the user's
+    // global checkbox choice is respected and applies to every current and future port.
+    if (!this.persisted.prereleasePreferenceSet) {
+      this.persisted.showPrerelease = true
+      this.persisted.prereleasePreferenceSet = true
+      writeJson(this.stateFile, this.persisted)
+    }
     this.graphicsProfile = readProfile(this.profileFile)
     this.icons = new PortIcons(join(app.getPath('userData'), 'port-icons'), fetchPortIcon, () => this.emit(true))
     this.cache = readJson<Record<string, ReleaseCache>>(this.cacheFile, {})
@@ -256,7 +265,10 @@ export class ProviderManager {
     return this.presetPortsDir ?? this.persisted.portsDir ?? this.defaultPortsDir
   }
   get needsPortsDir(): boolean {
-    return !this.presetPortsDir && this.persisted.portsDir === null
+    if (this.presetPortsDir || this.persisted.portsDir !== null) return false
+    // A default ports folder that already contains a recognized port is an established location.
+    // Do not ask the player to select the same folder again just to update that port.
+    return Object.keys(this.findPorts(this.defaultPortsDir)).length === 0
   }
   private portDir(id: string): string {
     return join(this.portsDir, this.persisted.installed[id]?.dir ?? id)
@@ -405,7 +417,8 @@ export class ProviderManager {
     const show = this.persisted.showPrerelease
     const list: ProviderInfo[] = this.visible.map((c) => {
       const releases = this.usableReleases(c)
-      const latest = latestRelease(releases, show)
+      // VODKA Continued acompanha também o canal Beta; os demais ports respeitam a preferência global.
+      const latest = latestRelease(releases, show || c.id === 'vodka-continued')
       const installed = this.installedOf(c.id)
       return {
         id: c.id,
@@ -507,9 +520,14 @@ export class ProviderManager {
    * by hand). Recorded ports stay as they are; one being installed or removed right now is left alone.
    */
   private adoptPorts(): void {
-    const missing = Object.entries(this.findPorts(this.portsDir)).filter(([id]) => !this.installedOf(id) && !this.tasks.has(id))
-    if (missing.length === 0) return
-    this.save({ installed: { ...this.persisted.installed, ...Object.fromEntries(missing) } })
+    const found = this.findPorts(this.portsDir)
+    const missing = Object.entries(found).filter(([id]) => !this.installedOf(id) && !this.tasks.has(id))
+    const rememberDefault = !this.presetPortsDir && this.persisted.portsDir === null && Object.keys(found).length > 0
+    if (missing.length === 0 && !rememberDefault) return
+    this.save({
+      ...(rememberDefault ? { portsDir: resolve(this.defaultPortsDir) } : {}),
+      ...(missing.length > 0 ? { installed: { ...this.persisted.installed, ...Object.fromEntries(missing) } } : {})
+    })
     this.emit(true)
   }
 
@@ -600,7 +618,7 @@ export class ProviderManager {
   }
 
   setPrerelease(show: boolean): void {
-    this.save({ showPrerelease: show })
+    this.save({ showPrerelease: show, prereleasePreferenceSet: true })
     this.emit(true)
   }
 
@@ -1185,7 +1203,9 @@ export class ProviderManager {
       releases = this.usableReleases(c)
     }
     if (this.tasks.has(id)) return
-    const release = tag ? releases.find((r) => r.tag === tag) : latestRelease(releases, this.persisted.showPrerelease)
+    // VODKA Continued instala a Beta mais recente mesmo quando o filtro global está desligado.
+    const includePrerelease = this.persisted.showPrerelease || c.id === 'vodka-continued'
+    const release = tag ? releases.find((r) => r.tag === tag) : latestRelease(releases, includePrerelease)
     if (!release) {
       const err = c.sources.map((s) => this.releaseErrors.get(s.key)).find(Boolean)
       throw new Error(err ?? (tag ? t().portsMain.versionNotFound(tag) : t().portsMain.noRelease(c.repo)))
