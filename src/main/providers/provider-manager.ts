@@ -417,8 +417,8 @@ export class ProviderManager {
     const show = this.persisted.showPrerelease
     const list: ProviderInfo[] = this.visible.map((c) => {
       const releases = this.usableReleases(c)
-      // VODKA Continued acompanha também o canal Beta; os demais ports respeitam a preferência global.
-      const latest = latestRelease(releases, show || c.id === 'vodka-continued')
+      // A preferência global controla também a detecção de atualizações para todos os ports.
+      const latest = latestRelease(releases, show)
       const installed = this.installedOf(c.id)
       return {
         id: c.id,
@@ -1203,9 +1203,11 @@ export class ProviderManager {
       releases = this.usableReleases(c)
     }
     if (this.tasks.has(id)) return
-    // VODKA Continued instala a Beta mais recente mesmo quando o filtro global está desligado.
-    const includePrerelease = this.persisted.showPrerelease || c.id === 'vodka-continued'
-    const release = tag ? releases.find((r) => r.tag === tag) : latestRelease(releases, includePrerelease)
+    // Com versões beta desativadas, nem a instalação por tag pode selecionar uma pre-release.
+    const includePrerelease = this.persisted.showPrerelease
+    const release = tag
+      ? releases.find((r) => r.tag === tag && (includePrerelease || !r.prerelease))
+      : latestRelease(releases, includePrerelease)
     if (!release) {
       const err = c.sources.map((s) => this.releaseErrors.get(s.key)).find(Boolean)
       throw new Error(err ?? (tag ? t().portsMain.versionNotFound(tag) : t().portsMain.noRelease(c.repo)))
