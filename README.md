@@ -57,8 +57,6 @@ The NEXUS catalog is provider-based. The entries below reflect the ports current
 | **Larp** | NVIDIA and AMD | LarpCity port with Series X and Series S launch options. | [larpcity/larp](https://github.com/larpcity/larp) · [Mirror](https://git.larpcity.xyz/larpcity/larp) |
 | **LarpCity Neo** | NVIDIA and AMD | Experimental C++ edition of LarpCity, with its own folder, cache, and saves, separate from regular Larp. | [larpcity/larpcity-neo](https://github.com/larpcity/larpcity-neo) |
 | **Clancy** | NVIDIA and AMD | Port with its own launcher for graphics, controls, and game-folder configuration. | [ka1qux/clancy-larp](https://github.com/ka1qux/clancy-larp) |
-| **VODKA** | NVIDIA RTX | Larp fork focused on frame rate and VRAM usage, with its own launcher. **Discontinued**; succeeded by VODKA Continued. | [skuza-oss/vodka](https://github.com/skuza-oss/vodka) |
-| **MiniXS** | NVIDIA and AMD | Larp-based runtime optimized for lower RAM and VRAM usage. | [Androtim/MiniXS](https://github.com/Androtim/MiniXS) |
 | **MotherCore** | NVIDIA RTX 20+, AMD RX 6000+, Intel Arc | Native runtime with DXIL translation and hardware ray tracing. Requires a DirectX 12 Ultimate-compatible GPU. | [motherforge/mothercore](https://github.com/motherforge/mothercore) |
 | **VIctory Bogdy** | AMD (NVIDIA experimental) | AMD-focused port with XeSS, FSR, and optional DLSS. Uses its own launcher and V2 runtime. | [ByBogdy/victory-bogdy](https://git.gtahub.st/ByBogdy/victory-bogdy) |
 | **Larp More Better** | NVIDIA and AMD | Larp-based runtime with PS5 Pro, Series X, and Series S profiles, plus DLSS and frame generation on NVIDIA. | [larp-more-better/larp-more-better](https://github.com/larp-more-better/larp-more-better) |
