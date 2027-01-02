@@ -352,8 +352,9 @@ async function boot(): Promise<void> {
   })
   handle('settings:setSupportDisabled', (disabled) => {
     if (typeof disabled !== 'boolean') throw new Error('invalid option')
+    // Salva a preferência sem atualizar o estado da janela: o popup atual
+    // deve continuar aberto até o usuário fechá-lo.
     setPrefs({ supportPopupDisabled: disabled })
-    send('state:changed', fullState())
   })
   handle('settings:setSupportHidden', (hidden) => {
     if (typeof hidden !== 'boolean') throw new Error('invalid option')
