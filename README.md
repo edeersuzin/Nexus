@@ -43,6 +43,8 @@ Its goal is to make everyday tasks easier: monitor downloads, browse versions, k
 | **Hardware detection** | Detects your GPU to organize compatible options and display available recommendations. |
 | **Save management** | Back up, restore, and import saves from other installations. |
 | **Graphics profiles** | Save settings in profiles and apply supported options across ports. |
+| **Multiplayer server browser** | Browse public servers for FasterMP, VI:MP, LeonidaMP, and AmericasM, check player counts and server details, and connect when the multiplayer client supports it. |
+| **Launcher changelog** | Read release notes inside NEXUS, including accumulated notes when updating across multiple versions. |
 | **Automatic updates** | Check for new NEXUS releases and update the launcher while preserving your data. |
 | **Two languages** | Interface available in English and Brazilian Portuguese. |
 
@@ -63,8 +65,24 @@ The NEXUS catalog is provider-based. The entries below reflect the ports current
 | **Darner** | NVIDIA GTX 16 / RTX, AMD RX 6000+, Intel Arc | Single-program port with DLSS, FSR, XeSS frame generation, and ray tracing options. | [TrustNo1/Darner](https://git.gtahub.st/TrustNo1/Darner) |
 | **Tequila** | NVIDIA RTX | VODKA-based port focused on image quality and consistent frame pacing. | [recompdev/tequila](https://github.com/recompdev/tequila) |
 | **VODKA Continued** | NVIDIA RTX; AMD RX 6000+ experimental | Continuation of VODKA with reduced memory usage and a new launcher. Shares saves and settings with VODKA. | [ClemEsBot1/vodka-continued](https://git.gtahub.st/ClemEsBot1/vodka-continued) |
+| **Suspect** | NVIDIA GTX 16 / RTX, AMD RX 6000+, Intel Arc | Launcher with two engines: Suspect Native (NVIDIA, AMD, and Intel) and Suspect Classic (NVIDIA only). Install the desired engine from its Library → Versions page. | [DKSus17/Suspect](https://github.com/DKSus17/Suspect) |
 
 Port availability, supported hardware, and release status may change as their respective maintainers publish updates. NEXUS retrieves versions directly from each provider's configured repository; the projects and their files remain the property of their respective authors.
+
+---
+
+## ✦ Multiplayer servers
+
+The **Servers** screen lists public servers from four multiplayer projects:
+
+| Multiplayer | Server directory | Website |
+| --- | --- | --- |
+| **FasterMP** | Live public server list, player counts, tags, and connection details. | [fastermp.app](https://fastermp.app) |
+| **VI:MP** | Live public server list, player counts, versions, and access status. | [vimp.app](https://vimp.app) |
+| **LeonidaMP** | Online servers with player counts and server details. | [leonidamp.org](https://leonidamp.org) |
+| **AmericasM** | Live public server list, player counts, tags, and access status. | [americasm.tech](https://americasm.tech) |
+
+NEXUS reads the public directories when the Servers screen is opened or refreshed. It does not install or distribute the multiplayer clients; if a client is missing, its website is opened instead. Direct connection is available where the client provides a supported connection protocol.
 
 ---
 
