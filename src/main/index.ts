@@ -88,7 +88,8 @@ async function boot(): Promise<void> {
     providers: providers.getState(),
     ...localeState(),
     appUpdate: updater.getState(),
-    supportPopup: process.env.LAUNCHER_NO_SUPPORT_POPUP !== '1' && getPrefs().supportHiddenVersion !== updater.getState().current,
+    supportPopup: process.env.LAUNCHER_NO_SUPPORT_POPUP !== '1' && !getPrefs().supportPopupDisabled && getPrefs().supportHiddenVersion !== updater.getState().current,
+    supportPopupDisabled: getPrefs().supportPopupDisabled,
     closeOnPlay: getPrefs().closeOnPlay
   })
   // o próprio launcher: confere as releases do GitHub e troca os arquivos ao reiniciar
@@ -347,6 +348,11 @@ async function boot(): Promise<void> {
   handle('settings:setCloseOnPlay', (on) => {
     if (typeof on !== 'boolean') throw new Error('invalid option')
     setPrefs({ closeOnPlay: on })
+    send('state:changed', fullState())
+  })
+  handle('settings:setSupportDisabled', (disabled) => {
+    if (typeof disabled !== 'boolean') throw new Error('invalid option')
+    setPrefs({ supportPopupDisabled: disabled })
     send('state:changed', fullState())
   })
   handle('settings:setSupportHidden', (hidden) => {
