@@ -234,6 +234,7 @@ export const ptBR: typeof en = {
   supportTitle: 'Sobre o NEXUS',
   supportBody: 'O NEXUS reúne downloads, ports, saves e perfis gráficos em um só lugar.',
   supportLater: 'Agora não',
+  supportNeverShow: 'Não mostrar este aviso novamente',
   disclaimer:
     'O NEXUS não hospeda, armazena nem compartilha nenhum arquivo do jogo. Nem neste repositório, nem nas releases, nem em qualquer servidor nosso. O NEXUS é apenas um indexador e um automatizador de download: ele lista o que está disponível e automatiza as etapas de download e instalação no PC do próprio usuário, a partir de fontes fornecidas pelo usuário. O que é baixado, de onde, e se o usuário tem o direito de fazê-lo é de inteira responsabilidade e risco do usuário.'
 }
