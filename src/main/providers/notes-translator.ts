@@ -33,14 +33,31 @@ function protectTechnicalText(input: string): { text: string; restore: (value: s
   }
 }
 
-async function googleTranslate(input: string, target: Locale): Promise<string> {
-  const protectedText = protectTechnicalText(input)
+function splitForTranslation(input: string, limit = 4500): string[] {
+  const chunks: string[] = []
+  let current = ''
+  for (const line of input.split(/(?<=\n)/)) {
+    if (current.length + line.length > limit && current) {
+      chunks.push(current)
+      current = ''
+    }
+    if (line.length > limit) {
+      for (let offset = 0; offset < line.length; offset += limit) chunks.push(line.slice(offset, offset + limit))
+    } else {
+      current += line
+    }
+  }
+  if (current) chunks.push(current)
+  return chunks
+}
+
+async function translatePart(input: string, target: Locale): Promise<string> {
   const body = new URLSearchParams({
     client: 'gtx',
     sl: 'auto',
     tl: target === 'pt-BR' ? 'pt' : 'en',
     dt: 't',
-    q: protectedText.text
+    q: input
   })
   const response = await fetch('https://translate.googleapis.com/translate_a/single', {
     method: 'POST',
@@ -55,6 +72,17 @@ async function googleTranslate(input: string, target: Locale): Promise<string> {
     Array.isArray(part) && typeof part[0] === 'string' ? part[0] : ''
   ).join('')
   if (!translated.trim()) throw new Error('Google Translate returned an empty translation')
+  return translated
+}
+
+async function googleTranslate(input: string, target: Locale): Promise<string> {
+  const protectedText = protectTechnicalText(input)
+  const chunks = splitForTranslation(protectedText.text)
+  const translated = (await Promise.all(chunks.map((chunk) => translatePart(chunk, target)))).join('')
+  // If the service alters a protected marker, fail safely instead of corrupting code or links.
+  for (let i = 0; i < protectedText.count; i++) {
+    if (!translated.includes(`ZXQKEEP${i}QXZ`)) throw new Error('Google Translate changed a protected technical marker')
+  }
   return protectedText.restore(translated)
 }
 
