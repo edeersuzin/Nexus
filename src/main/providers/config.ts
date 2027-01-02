@@ -415,6 +415,7 @@ export function parseProvidersConfig(text: string): ProviderConfig[] {
     if (seen.has(id)) fail(`${where}.id`, m.idRepeated(id))
     seen.add(id)
     const w = `provider "${id}"`
+    if (o.showWhenIncompatible !== undefined && typeof o.showWhenIncompatible !== 'boolean') fail(`${w}.showWhenIncompatible`, m.trueOrFalse)
     // "repo": "dono/nome" ou uma lista: o primeiro é o principal; os outros, reservas em ordem
     const rawRepos = Array.isArray(o.repo) ? o.repo : [o.repo]
     if (rawRepos.length === 0 || rawRepos.length > 5) fail(`${w}.repo`, m.repoCount)
