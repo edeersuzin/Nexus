@@ -263,7 +263,6 @@
     {
       "id": "clancy",
       "name": "Clancy",
-      "devPick": true,
       "description": {
         "en": "Clancy port with its own launcher (graphics, controls and the game folder are set there). Works on NVIDIA and AMD.",
         "pt-BR": "Port Clancy, com launcher próprio (gráficos, controles e pasta do jogo ficam nele). Serve em NVIDIA e AMD."
