@@ -42,7 +42,7 @@ export const en = {
   howTitle: 'How joining works',
   missingTitle: (name: string) => `You need ${name} to join`,
   missing: (name: string) => [
-    `${name} is a separate program. Ignite does not download or install it: the button opens its website.`,
+    `${name} is a separate program. NEXUS does not download or install it: the button opens its website.`,
     'After installing it, open it once, come back here and refresh.'
   ],
   how: {
@@ -105,7 +105,7 @@ export const ptBR: typeof en = {
   howTitle: 'Como funciona',
   missingTitle: (name: string) => `Para entrar, é preciso ter o ${name}`,
   missing: (name: string) => [
-    `O ${name} é um programa à parte. O Ignite não o baixa nem instala: o botão abre o site dele.`,
+    `O ${name} é um programa à parte. O NEXUS não baixa nem instala: o botão abre o site dele.`,
     'Depois de instalar, abra-o uma vez, volte aqui e atualize a lista.'
   ],
   how: {
