@@ -15,7 +15,8 @@ import { initLocale, localeState, setLocalePref } from './locale'
 import { diskSpace } from './disk'
 import { getPrefs, initPrefs, setPrefs } from './prefs'
 import { isLocalePref, t } from '../shared/i18n'
-import { SelfUpdater } from './self-update/updater'\nimport { translateReleaseNotes } from './providers/notes-translator'
+import { SelfUpdater } from './self-update/updater'
+import { translateReleaseNotes } from './providers/notes-translator'
 
 const APP_ID = 'com.edeer.launcher'
 const isDev = !app.isPackaged
@@ -253,7 +254,11 @@ async function boot(): Promise<void> {
     if (url.protocol !== 'https:') throw new Error(t().portsConfig.main.httpsOnly)
     await shell.openExternal(url.toString())
   })
-  handle('provider:notes', (id) => providers.notes(str(id, 'provider')))\n  handle('provider:translateNotes', (notes, locale) => {\n    if (typeof notes !== 'string' || !notes.trim() || notes.length > 30000) throw new Error('Invalid release notes')\n    if (locale !== 'en' && locale !== 'pt-BR') throw new Error('Invalid translation language')\n    return translateReleaseNotes(notes, locale)\n  })
+  handle('provider:notes', (id) => providers.notes(str(id, 'provider')))\n  handle('provider:translateNotes', (notes, locale) => {
+    if (typeof notes !== 'string' || !notes.trim() || notes.length > 30000) throw new Error('Invalid release notes')
+    if (locale !== 'en' && locale !== 'pt-BR') throw new Error('Invalid translation language')
+    return translateReleaseNotes(notes, locale)
+  })
   handle('provider:openPage', async (id, tag) => {
     if (tag !== null && typeof tag !== 'string') throw new Error(t().portsConfig.main.invalidVersion)
     const pid = str(id, 'provider')
