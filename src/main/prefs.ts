@@ -8,15 +8,17 @@ export interface Prefs {
   closeOnPlay: boolean
   /** NEXUS version in which the player dismissed the support popup; null = show it. */
   supportHiddenVersion: string | null
+  /** Player permanently opted out of the support popup. */
+  supportPopupDisabled: boolean
 }
 
-export const DEFAULT_PREFS: Prefs = { closeOnPlay: false, supportHiddenVersion: null }
+export const DEFAULT_PREFS: Prefs = { closeOnPlay: false, supportHiddenVersion: null, supportPopupDisabled: false }
 
 /** Lê o JSON gravado; o que faltar ou vier com tipo errado fica no padrão. */
 export function parsePrefs(text: string): Prefs {
   try {
     const raw = JSON.parse(text) as Partial<Record<keyof Prefs, unknown>> | null
-    return { closeOnPlay: raw?.closeOnPlay === true, supportHiddenVersion: typeof raw?.supportHiddenVersion === 'string' ? raw.supportHiddenVersion : null }
+    return { closeOnPlay: raw?.closeOnPlay === true, supportHiddenVersion: typeof raw?.supportHiddenVersion === 'string' ? raw.supportHiddenVersion : null, supportPopupDisabled: raw?.supportPopupDisabled === true }
   } catch {
     return { ...DEFAULT_PREFS }
   }
