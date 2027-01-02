@@ -55,6 +55,7 @@ export const en = {
 
   // instalar
   installGameFirst: 'Install the game before the providers.',
+  gpuIncompatible: (name: string, vendor: string) => `${name} requires an AMD GPU; this PC has ${vendor}.`,
   versionNotFound: (tag: string) => `Version ${tag} not found.`,
   noRelease: (repo: string) => `${repo} has no published release yet.`,
   noMatchingAsset: (tag: string, pattern: string) => `Version ${tag} has no file matching "${pattern}".`,
@@ -136,6 +137,7 @@ export const ptBR: typeof en = {
   noteBeforeRemove: 'antes de remover',
 
   installGameFirst: 'Instale o jogo antes dos providers.',
+  gpuIncompatible: (name: string, vendor: string) => `${name} requer uma placa AMD; este PC tem uma placa ${vendor}.`,
   versionNotFound: (tag: string) => `Versão ${tag} não encontrada.`,
   noRelease: (repo: string) => `${repo} ainda não tem release publicada.`,
   noMatchingAsset: (tag: string, pattern: string) => `A versão ${tag} não tem arquivo que combine com "${pattern}".`,
