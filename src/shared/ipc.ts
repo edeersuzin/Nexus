@@ -462,12 +462,14 @@ export interface LauncherState {
   appUpdate: AppUpdateState
   /** mostra o convite para apoiar o projeto ao abrir (desligado nos testes) */
   supportPopup: boolean
+  /** user permanently disabled the support popup */
+  supportPopupDisabled: boolean
   /** Jogar fecha o Edeer Launcher em vez de minimizar (Configurações; desmarcado por padrão) */
   closeOnPlay: boolean
 }
 
 /** Estado do jogo (DownloadManager); o main junta os providers antes de enviar. */
-export type GameState = Omit<LauncherState, 'providers' | 'locale' | 'localePref' | 'systemLocale' | 'appUpdate' | 'supportPopup' | 'closeOnPlay'>
+export type GameState = Omit<LauncherState, 'providers' | 'locale' | 'localePref' | 'systemLocale' | 'appUpdate' | 'supportPopup' | 'supportPopupDisabled' | 'closeOnPlay'>
 
 export interface DiskInfo {
   dir: string
@@ -508,6 +510,8 @@ export interface InvokeMap {
   'settings:setCloseOnPlay': { args: [on: boolean]; ret: void }
   /** hides the support popup until the launcher is updated to another version */
   'settings:setSupportHidden': { args: [hidden: boolean]; ret: void }
+  /** permanently disables the support popup */
+  'settings:setSupportDisabled': { args: [disabled: boolean]; ret: void }
   'servers:list': { args: [refresh: boolean]; ret: ServerList }
   'servers:join': { args: [id: string]; ret: void }
   'servers:openPage': { args: [mod: MultiplayerId, page: 'site' | 'download']; ret: void }
