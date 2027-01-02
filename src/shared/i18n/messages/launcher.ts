@@ -117,6 +117,7 @@ export const en = {
   supportTitle: 'About NEXUS',
   supportBody: 'NEXUS brings game downloads, ports, saves and graphics profiles together.',
   supportLater: 'Maybe later',
+  supportNeverShow: 'Don’t show this again',
   disclaimer:
     "NEXUS does not host, store or share any game files. Not in this repository, not in its releases, not on any server of ours. NEXUS is only an indexer and a download automator: it lists what's available and automates the download and installation steps on the user's own PC, from sources the user provides. What is downloaded, from where, and whether the user has the right to do so is entirely the user's own responsibility and risk."
 }
