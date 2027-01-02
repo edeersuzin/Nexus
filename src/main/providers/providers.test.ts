@@ -39,11 +39,11 @@ describe('parseProvidersConfig', () => {
   })
   it('supports unless guards for file-writing setup steps', () => {
     const [p] = parseProvidersConfig(
-      JSON.stringify([{ id: 'suspect', name: 'Suspect', repo: 'DKSus17/Suspect', beforePlay: { json: '{localappdata}\\\\Suspect\\\\launcher\\\\config.json', set: { game_dir: '{game}' }, unless: '{localappdata}\\\\VIctorySuspect' }, play: '{port}/Suspect-Launcher.exe' }])
+      JSON.stringify([{ id: 'suspect', name: 'Suspect', repo: 'DKSus17/Suspect', beforePlay: { json: '{localappdata}\\Suspect\\launcher\\config.json', set: { game_dir: '{game}' }, unless: '{localappdata}\\VIctorySuspect' }, play: '{port}/Suspect-Launcher.exe' }])
     )
-    const ctx = { game: 'D:\\\\Games\\\\Game', exe: 'D:\\\\Games\\\\Game\\\\game.exe', port: 'D:\\\\Ports\\\\suspect', ports: 'D:\\\\Ports', appdata: 'C:\\\\Users\\\\me\\\\AppData\\\\Roaming', localappdata: 'C:\\\\Users\\\\me\\\\AppData\\\\Local' }
-    expect(p.beforePlay[0].ini?.unless).toBe('{localappdata}\\\\VIctorySuspect')
-    expect(expandAction(p.beforePlay[0], ctx).ini?.unless).toBe('C:\\\\Users\\\\me\\\\AppData\\\\Local\\\\VIctorySuspect')
+    const ctx = { game: 'D:\\Games\\Game', exe: 'D:\\Games\\Game\\game.exe', port: 'D:\\Ports\\suspect', ports: 'D:\\Ports', appdata: 'C:\\Users\\me\\AppData\\Roaming', localappdata: 'C:\\Users\\me\\AppData\\Local' }
+    expect(p.beforePlay[0].ini?.unless).toBe('{localappdata}\\VIctorySuspect')
+    expect(expandAction(p.beforePlay[0], ctx).ini?.unless).toBe('C:\\Users\\me\\AppData\\Local\\VIctorySuspect')
     expect(() => parseProvidersConfig(JSON.stringify([{ id: 'x', name: 'X', repo: 'a/b', beforePlay: { run: 'x.exe', unless: 'guard' }, play: 'y.exe' }]))).toThrow(/unless/)
   })
   it('recusa id repetido', () => {
