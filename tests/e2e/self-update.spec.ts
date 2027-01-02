@@ -87,6 +87,10 @@ test('auto update: ao abrir, baixa a versão nova e reinicia sozinho, sem mexer 
   await app.waitForEvent('close', { timeout: 30_000 })
   expect(pedidos).toContain(`/dl/${zipName}`)
   expect(pedidos).not.toContain('/dl/nao-baixar.zip')
+  const releaseHistory = join(userData, 'update', 'release-history.json')
+  expect(existsSync(releaseHistory)).toBe(true)
+  expect(JSON.parse(readFileSync(releaseHistory, 'utf8')).map((r: { tag: string }) => r.tag)).toContain('v0.2.0')
+
   const result = join(userData, 'update', 'result.json')
   await expect.poll(() => existsSync(result), { timeout: 30_000 }).toBe(true)
   expect(JSON.parse(readFileSync(result, 'utf8').replace(/^\uFEFF/, ''))).toMatchObject({ ok: true, from: '0.1.0', to: '0.2.0' })
