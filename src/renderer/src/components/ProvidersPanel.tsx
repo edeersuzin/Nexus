@@ -683,6 +683,7 @@ function Versions({ p, showPrerelease, notes }: { p: ProviderInfo; showPrereleas
       <section className="card version-notes">
         {v ? (
           <>
+            {p.incompatible && <p className="nota" role="alert">{t.gpuIncompatible(p.name, 'GPU')}</p>}
             <h3 className="card__title">{t.whatsNew(v.tag)}</h3>
             <p className="nota">{[v.name !== v.tag ? v.name : null, formatDate(v.publishedAt), v.size ? formatBytes(v.size) : null].filter(Boolean).join(' · ')}</p>
             <VersionAction p={p} v={v} />
@@ -703,7 +704,7 @@ function VersionAction({ p, v }: { p: ProviderInfo; v: ProviderVersion }): React
   if (p.task || v.size === null || v.tag === p.installed?.tag) return null
   const label = !p.installed ? t.installVersion(v.tag) : v.publishedAt > p.installed.publishedAt ? t.updateTo(v.tag) : t.rollbackTo(v.tag)
   return (
-    <button className="botao version-notes__action" onClick={() => void act('provider:install', p.id, v.tag)}>
+    <button className="botao version-notes__action" disabled={p.incompatible} title={p.incompatible ? t.gpuIncompatible(p.name, 'GPU') : undefined} onClick={() => void act('provider:install', p.id, v.tag)}>
       {label}
     </button>
   )
