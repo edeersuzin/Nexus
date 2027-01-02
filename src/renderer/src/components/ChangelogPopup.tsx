@@ -57,7 +57,7 @@ const groups = [
 
 export function ChangelogPopup({ version, from, changelogs }: { version: string; from: string; changelogs: { version: string; notes: string }[] }): React.JSX.Element | null {
   const closeRef = useRef<HTMLButtonElement>(null)
-  const [open, setOpen] = React.useState(true)
+  const [open, setOpen] = useState(true)
 
   const close = (): void => setOpen(false)
 
