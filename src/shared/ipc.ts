@@ -402,6 +402,36 @@ export interface AppUpdateState {
   changelogs: { version: string; notes: string }[]
 }
 
+/** Multiplayer mods listed in the Servers screen. */
+export type MultiplayerId = 'fastermp' | 'vimp' | 'leonidamp' | 'americasm'
+export type ServerAccess = 'open' | 'whitelist' | 'password' | 'account'
+
+export interface GameServer {
+  id: string
+  mod: MultiplayerId
+  name: string
+  description: string
+  players: number
+  maxPlayers: number
+  playersInReview: boolean
+  tags: string[]
+  access: ServerAccess
+  version: string | null
+  official: boolean
+}
+export interface Multiplayer {
+  id: MultiplayerId
+  name: string
+  installed: boolean
+  direct: boolean
+}
+export interface ServerList {
+  servers: GameServer[]
+  checkedAt: number | null
+  error: string | null
+  mods: Multiplayer[]
+}
+
 export interface LauncherState {
   phase: Phase
   gameName: string
@@ -478,6 +508,9 @@ export interface InvokeMap {
   'settings:setCloseOnPlay': { args: [on: boolean]; ret: void }
   /** hides the support popup until the launcher is updated to another version */
   'settings:setSupportHidden': { args: [hidden: boolean]; ret: void }
+  'servers:list': { args: [refresh: boolean]; ret: ServerList }
+  'servers:join': { args: [id: string]; ret: void }
+  'servers:openPage': { args: [mod: MultiplayerId, page: 'site' | 'download']; ret: void }
   'provider:select': { args: [id: string]; ret: void }
   /** picks the port to install once the game is ready (null = none); asks for the ports folder the first time */
   'provider:queue': { args: [id: string | null]; ret: void }
@@ -566,6 +599,9 @@ export const INVOKE_CHANNELS: readonly InvokeChannel[] = [
   'settings:setLocale',
   'settings:setCloseOnPlay',
   'settings:setSupportHidden',
+  'servers:list',
+  'servers:join',
+  'servers:openPage',
   'provider:select',
   'provider:queue',
   'provider:install',
