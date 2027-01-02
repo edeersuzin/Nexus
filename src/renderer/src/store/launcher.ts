@@ -16,6 +16,10 @@ function readPlayOptions(): Record<string, number> {
 }
 
 interface LauncherStore {
+  screen: 'ports' | 'servers'
+  setScreen(screen: 'ports' | 'servers'): void
+  chosenServer: string | null
+  setChosenServer(id: string): void
   state: LauncherState | null
   /** progresso separado do estado: só quem lê progresso re-renderiza a cada tick */
   progress: ProgressInfo | null
@@ -35,6 +39,10 @@ interface LauncherStore {
 }
 
 export const useLauncher = create<LauncherStore>((set) => ({
+  screen: 'ports',
+  setScreen: (screen) => set({ screen }),
+  chosenServer: null,
+  setChosenServer: (id) => set({ chosenServer: id }),
   state: null,
   progress: null,
   speeds: [],
