@@ -476,6 +476,8 @@ export interface InvokeMap {
   'settings:setLocale': { args: [pref: LocalePref]; ret: void }
   /** Jogar fecha o Edeer Launcher (true) ou só minimiza (false) */
   'settings:setCloseOnPlay': { args: [on: boolean]; ret: void }
+  /** hides the support popup until the launcher is updated to another version */
+  'settings:setSupportHidden': { args: [hidden: boolean]; ret: void }
   'provider:select': { args: [id: string]; ret: void }
   /** picks the port to install once the game is ready (null = none); asks for the ports folder the first time */
   'provider:queue': { args: [id: string | null]; ret: void }
@@ -563,6 +565,7 @@ export const INVOKE_CHANNELS: readonly InvokeChannel[] = [
   'shell:openCredit',
   'settings:setLocale',
   'settings:setCloseOnPlay',
+  'settings:setSupportHidden',
   'provider:select',
   'provider:queue',
   'provider:install',
