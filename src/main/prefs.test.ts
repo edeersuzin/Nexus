@@ -8,8 +8,10 @@ describe('prefs', () => {
   it('closes nothing on play by default', () => {
     expect(DEFAULT_PREFS.closeOnPlay).toBe(false)
     expect(DEFAULT_PREFS.supportHiddenVersion).toBeNull()
+    expect(DEFAULT_PREFS.supportPopupDisabled).toBe(false)
     expect(parsePrefs('{}').closeOnPlay).toBe(false)
     expect(parsePrefs('{}').supportHiddenVersion).toBeNull()
+    expect(parsePrefs('{}').supportPopupDisabled).toBe(false)
   })
 
   it('reads closeOnPlay only when it is exactly true', () => {
@@ -17,6 +19,12 @@ describe('prefs', () => {
     expect(parsePrefs('{"closeOnPlay":false}').closeOnPlay).toBe(false)
     expect(parsePrefs('{"closeOnPlay":"true"}').closeOnPlay).toBe(false)
     expect(parsePrefs('{"closeOnPlay":1}').closeOnPlay).toBe(false)
+  })
+
+  it('persists the permanent support popup opt-out only when exactly true', () => {
+    expect(parsePrefs('{\"supportPopupDisabled\":true}').supportPopupDisabled).toBe(true)
+    expect(parsePrefs('{\"supportPopupDisabled\":false}').supportPopupDisabled).toBe(false)
+    expect(parsePrefs('{\"supportPopupDisabled\":\"true\"}').supportPopupDisabled).toBe(false)
   })
 
   it('keeps the support popup hidden only for the exact dismissed version', () => {
