@@ -6,6 +6,7 @@ import type { EventChannel, EventMap, GameState, InvokeChannel, InvokeMap, Launc
 import { DownloadManager } from './download/download-manager'
 import { detectGpu } from './providers/gpu'
 import { PortwatchService } from './portwatch/service'
+import { ServersService } from './servers/service'
 import { ProviderManager } from './providers/provider-manager'
 import { applyContentSecurityPolicy, ensureSingleInstance } from './security'
 import { createMainWindow } from './window'
@@ -128,6 +129,7 @@ async function boot(): Promise<void> {
     onChange: () => send('state:changed', fullState())
   })
   // estatísticas do PortWatch (FPS com a placa deste PC, % na corrida, port recomendado)
+  const servers = new ServersService()
   const portwatch = new PortwatchService(
     (data, pc) => providers.setPortwatch(data, pc),
     (data) => providers.setActivity(data)
@@ -334,6 +336,14 @@ async function boot(): Promise<void> {
   handle('window:minimize', () => win?.minimize())
   handle('window:maximize', () => (win?.isMaximized() ? win.unmaximize() : win?.maximize()))
   handle('window:close', () => win?.close())
+  handle('servers:list', (refresh) => servers.list(refresh === true))
+  handle('servers:join', async (id) => {
+    await servers.join(str(id, 'server'))
+    if (getPrefs().closeOnPlay) app.quit()
+    else win?.minimize()
+  })
+  handle('servers:openPage', (mod, page) => servers.openPage(str(mod, 'multiplayer') as import('../shared/ipc').MultiplayerId, page === 'download' ? 'download' : 'site'))
+
   handle('settings:setCloseOnPlay', (on) => {
     if (typeof on !== 'boolean') throw new Error('invalid option')
     setPrefs({ closeOnPlay: on })
