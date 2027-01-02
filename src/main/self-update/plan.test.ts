@@ -37,9 +37,10 @@ describe('qual release instalar', () => {
     expect(p?.version).toBe('0.3.0')
     expect(p?.asset.name).toBe(zip('0.3.0'))
   })
-  it('nada quando a atual já é a mais nova, ou a release não tem o zip', () => {
+  it('nada quando a atual já é a mais nova, ou a release mais nova ainda não tem o zip', () => {
     expect(pickUpdate([rel('v0.1.0', [zip('0.1.0')])], '0.1.0')).toBeNull()
     expect(pickUpdate([rel('v0.2.0', ['NEXUS-0.2.0-win-x64.7z', 'notas.txt'])], '0.1.0')).toBeNull()
+    expect(pickUpdate([rel('v0.3.0', ['notas.txt']), rel('v0.2.0', [zip('0.2.0')])], '0.1.0')).toBeNull()
     expect(pickUpdate([rel('nightly', [zip('x')])], '0.1.0')).toBeNull()
   })
   it('ignora a ordem da lista', () => {
