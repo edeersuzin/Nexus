@@ -597,6 +597,7 @@ function Overview({
         ) : (
           <section className="card">
             <h3 className="card__title">{t.beforeInstall}</h3>
+            {p.incompatible && <p className="nota" role="alert">{t.gpuIncompatible(p.name)}</p>}
             <ul className="before">
               {latest?.size ? <li>{t.downloadOf(formatBytes(latest.size))}</li> : null}
               <li title={state.portsDir}>{t.goesTo(state.portsDir)}</li>
@@ -683,7 +684,7 @@ function Versions({ p, showPrerelease, notes }: { p: ProviderInfo; showPrereleas
       <section className="card version-notes">
         {v ? (
           <>
-            {p.incompatible && <p className="nota" role="alert">{t.gpuIncompatible(p.name, 'GPU')}</p>}
+            {p.incompatible && <p className="nota" role="alert">{t.gpuIncompatible(p.name)}</p>}
             <h3 className="card__title">{t.whatsNew(v.tag)}</h3>
             <p className="nota">{[v.name !== v.tag ? v.name : null, formatDate(v.publishedAt), v.size ? formatBytes(v.size) : null].filter(Boolean).join(' · ')}</p>
             <VersionAction p={p} v={v} />
@@ -704,7 +705,7 @@ function VersionAction({ p, v }: { p: ProviderInfo; v: ProviderVersion }): React
   if (p.task || v.size === null || v.tag === p.installed?.tag) return null
   const label = !p.installed ? t.installVersion(v.tag) : v.publishedAt > p.installed.publishedAt ? t.updateTo(v.tag) : t.rollbackTo(v.tag)
   return (
-    <button className="botao version-notes__action" disabled={p.incompatible} title={p.incompatible ? t.gpuIncompatible(p.name, 'GPU') : undefined} onClick={() => void act('provider:install', p.id, v.tag)}>
+    <button className="botao version-notes__action" disabled={p.incompatible} title={p.incompatible ? t.gpuIncompatible(p.name) : undefined} onClick={() => void act('provider:install', p.id, v.tag)}>
       {label}
     </button>
   )
@@ -1362,7 +1363,7 @@ function MainAction({ p, showPrerelease }: { p: ProviderInfo; showPrerelease: bo
           <Play size={20} strokeWidth={2} fill="currentColor" aria-hidden="true" /> {t.play}
         </button>
         {p.updateAvailable && p.latestTag && (
-          <button className="botao" onClick={() => void act('provider:install', p.id, p.latestTag)}>
+          <button className="botao" disabled={p.incompatible} title={p.incompatible ? t.gpuIncompatible(p.name) : undefined} onClick={() => void act('provider:install', p.id, p.latestTag)}>
             {t.updateTo(p.latestTag)}
           </button>
         )}
@@ -1371,7 +1372,7 @@ function MainAction({ p, showPrerelease }: { p: ProviderInfo; showPrerelease: bo
   const v = visibleVersions(p, showPrerelease).find((x) => x.tag === chosen)
   return (
     <div className="page-action">
-      <button className="cta" disabled={!v || v.size === null} onClick={() => void act('provider:install', p.id, chosen || null)}>
+      <button className="cta" disabled={p.incompatible || !v || v.size === null} title={p.incompatible ? t.gpuIncompatible(p.name) : undefined} onClick={() => void act('provider:install', p.id, chosen || null)}>
         <Download size={20} strokeWidth={2} aria-hidden="true" /> {t.install}
       </button>
       {v?.size ? (
