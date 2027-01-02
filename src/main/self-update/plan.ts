@@ -99,7 +99,7 @@ export function pickUpdate(releases: ReleaseInfo[], current: string): UpdatePick
 
 /** Há uma release estável mais nova, mas o pacote do launcher ainda não foi publicado. */
 export function hasNewerStableRelease(releases: ReleaseInfo[], current: string): boolean {
-  return releases.some((release) => !release.prerelease && compareVersions(release.tag.replace(/^v\\.?/i, ''), current) > 0 && !!parseVersion(release.tag.replace(/^v\\.?/i, '')))
+  return releases.some((release) => !release.prerelease && compareVersions(release.tag.replace(/^v\.?/i, ''), current) > 0 && !!parseVersion(release.tag.replace(/^v\.?/i, '')))
 }
 
 /**
