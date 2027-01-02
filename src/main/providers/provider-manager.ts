@@ -405,7 +405,7 @@ export class ProviderManager {
 
   /** Providers para a placa deste PC. Um que já está instalado continua aparecendo. */
   private get visible(): ProviderConfig[] {
-    return this.configs.filter((c) => !c.gpu || !this.gpu || c.gpu === this.gpu || this.installedOf(c.id))
+    return this.configs.filter((c) => !c.gpu || !this.gpu || c.gpu === this.gpu || c.showWhenIncompatible || this.installedOf(c.id))
   }
 
   private get selectedId(): string | null {
@@ -425,6 +425,7 @@ export class ProviderManager {
         id: c.id,
         name: c.name,
         description: c.description,
+        incompatible: !!c.gpu && !!this.gpu && c.gpu !== this.gpu,
         repo: this.active(c).key,
         site: siteOf(this.active(c).source),
         fallbackFrom: this.active(c) !== c.sources[0] ? siteOf(c.source) : null,
@@ -1192,6 +1193,7 @@ export class ProviderManager {
   async install(id: string, tag: string | null): Promise<void> {
     if (!this.hooks.gameReady()) throw new Error(t().portsMain.installGameFirst)
     const c = this.config(id)
+    if (c.gpu && this.gpu && c.gpu !== this.gpu) throw new Error(t().portsMain.gpuIncompatible(c.name, c.gpu.toUpperCase()))
     if (this.tasks.has(id)) return
     this.errors.delete(id)
     let releases = this.usableReleases(c)
