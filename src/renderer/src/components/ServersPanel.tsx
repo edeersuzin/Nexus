@@ -9,7 +9,9 @@ import { useLauncher, useT } from '../store/launcher'
  * The lists are asked for when the screen opens and by the refresh button, never in the background.
  */
 
-const norm = (value: string): string => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase()\n\ntype Filter = 'all' | 'playing'
+const norm = (value: string): string => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase()
+
+type Filter = 'all' | 'playing'
 
 function ServerIcon({ name, size }: { name: string; size: number }): React.JSX.Element {
   // the first letter or digit: many names start with a tag in brackets
