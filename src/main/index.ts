@@ -339,6 +339,11 @@ async function boot(): Promise<void> {
     setPrefs({ closeOnPlay: on })
     send('state:changed', fullState())
   })
+  handle('settings:setSupportHidden', (hidden) => {
+    if (typeof hidden !== 'boolean') throw new Error('invalid option')
+    setPrefs({ supportHiddenVersion: hidden ? updater.getState().current : null })
+    send('state:changed', fullState())
+  })
   handle('settings:setLocale', async (pref) => {
     if (!isLocalePref(pref)) throw new Error('invalid language')
     setLocalePref(pref)
