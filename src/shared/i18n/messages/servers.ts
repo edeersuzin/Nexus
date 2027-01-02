@@ -55,7 +55,7 @@ export const en = {
       'LeonidaMP has no link that opens a server: the button opens its launcher, and you pick the server there.',
       'It works with LarpCity (Larp), VODKA and Coroq, and the launcher must be the same version as the server.'
     ],
-    americasm: ['AmericasM opens the game and joins the server.', 'It uses its own game settings, not the ones of the ports in Ignite.']
+    americasm: ['AmericasM opens the game and joins the server.', 'It uses its own game settings, not the ones of the ports in NEXUS.']
   },
   site: (name: string) => `${name} website`,
   invalidServer: 'This server cannot be opened. Refresh the list.',
@@ -118,7 +118,7 @@ export const ptBR: typeof en = {
       'O LeonidaMP não tem link que abra um servidor: o botão abre o launcher dele, e você escolhe o servidor lá.',
       'Funciona com LarpCity (Larp), VODKA e Coroq, e o launcher precisa ser da mesma versão do servidor.'
     ],
-    americasm: ['O AmericasM abre o jogo e entra no servidor.', 'Ele usa as próprias configurações do jogo, não as dos ports do Ignite.']
+    americasm: ['O AmericasM abre o jogo e entra no servidor.', 'Ele usa as próprias configurações do jogo, não as dos ports do NEXUS.']
   },
   site: (name: string) => `Site do ${name}`,
   invalidServer: 'Não dá para abrir este servidor. Atualize a lista.',
