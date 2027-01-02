@@ -79,6 +79,8 @@ export interface ProviderConfig {
   sources: RepoRef[]
   /** só aparece em PCs com essa placa de vídeo ("nvidia" ou "amd"); null = aparece sempre */
   gpu: 'nvidia' | 'amd' | null
+  /** Mantém o port visível mesmo quando a GPU detectada não é compatível. A instalação continua bloqueada. */
+  showWhenIncompatible: boolean
   /**
    * recomendado por quem mantém o Edeer Launcher: vale para port que o PortWatch não acompanha (lá não há FPS
    * para comparar). Selo próprio, ao lado do "Recomendado" do PortWatch, que continua valendo.
@@ -431,6 +433,7 @@ export function parseProvidersConfig(text: string): ProviderConfig[] {
       source: sources[0].source,
       sources,
       gpu: parseGpu(o.gpu, `${w}.gpu`),
+      showWhenIncompatible: o.showWhenIncompatible === true,
       devPick: o.devPick === true,
       portwatch: parseBuildId(o.portwatch, `${w}.portwatch`),
       activity: parseBuildId(o.activity, `${w}.activity`),
