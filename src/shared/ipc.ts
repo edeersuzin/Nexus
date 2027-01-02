@@ -163,6 +163,8 @@ export interface ProviderInfo {
   id: string
   name: string
   description: string
+  /** GPU incompatível detectada; o port pode continuar visível, mas não pode ser instalado. */
+  incompatible: boolean
   repo: string
   /** onde estão as releases: "GitHub" ou o servidor (ex.: git.exemplo.com) */
   site: string
