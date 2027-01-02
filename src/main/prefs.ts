@@ -6,15 +6,17 @@ import { app } from 'electron'
 export interface Prefs {
   /** Jogar fecha o Edeer Launcher em vez de minimizar (o port segue rodando: é aberto destacado) */
   closeOnPlay: boolean
+  /** NEXUS version in which the player dismissed the support popup; null = show it. */
+  supportHiddenVersion: string | null
 }
 
-export const DEFAULT_PREFS: Prefs = { closeOnPlay: false }
+export const DEFAULT_PREFS: Prefs = { closeOnPlay: false, supportHiddenVersion: null }
 
 /** Lê o JSON gravado; o que faltar ou vier com tipo errado fica no padrão. */
 export function parsePrefs(text: string): Prefs {
   try {
     const raw = JSON.parse(text) as Partial<Record<keyof Prefs, unknown>> | null
-    return { closeOnPlay: raw?.closeOnPlay === true }
+    return { closeOnPlay: raw?.closeOnPlay === true, supportHiddenVersion: typeof raw?.supportHiddenVersion === 'string' ? raw.supportHiddenVersion : null }
   } catch {
     return { ...DEFAULT_PREFS }
   }
