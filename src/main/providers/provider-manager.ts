@@ -1193,7 +1193,7 @@ export class ProviderManager {
   async install(id: string, tag: string | null): Promise<void> {
     if (!this.hooks.gameReady()) throw new Error(t().portsMain.installGameFirst)
     const c = this.config(id)
-    if (c.gpu && this.gpu && c.gpu !== this.gpu) throw new Error(t().portsMain.gpuIncompatible(c.name, c.gpu.toUpperCase()))
+    if (c.gpu && this.gpu && c.gpu !== this.gpu) throw new Error(t().portsMain.gpuIncompatible(c.name, this.gpu.toUpperCase()))
     if (this.tasks.has(id)) return
     this.errors.delete(id)
     let releases = this.usableReleases(c)
