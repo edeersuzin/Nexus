@@ -414,27 +414,59 @@ function useNotes(p: ProviderInfo): Record<string, string> | null {
 /** Texto da versão, inteiro ou só o começo (`short`); release bilíngue mostra primeiro a parte em português (tela em pt-BR) ou o original. */
 function Notas({ text, short = false }: { text: string | undefined; short?: boolean }): React.JSX.Element {
   const t = useT().providers
-  const ptFirst = useLauncher((s) => s.state?.locale) === 'pt-BR'
-  const [trocado, setTrocado] = useState(false)
-  const original = ptFirst === trocado
+  const act = useLauncher((s) => s.act)
+  const locale = useLauncher((s) => s.state?.locale ?? 'en')
+  const [showOriginal, setShowOriginal] = useState(false)
+  const [translated, setTranslated] = useState<{ source: string; locale: string; text: string } | null>(null)
+  const [translationFailed, setTranslationFailed] = useState(false)
   const split = useMemo(() => splitPortuguese(text ?? ''), [text])
-  const shown = split.pt && !original ? split.pt : split.original || split.pt || ''
+  const hasPortuguese = Boolean(split.pt && split.original)
+
+  useEffect(() => {
+    let live = true
+    setShowOriginal(false)
+    setTranslationFailed(false)
+    if (!text?.trim() || hasPortuguese) return () => { live = false }
+    if (translated?.source === text && translated.locale === locale) return () => { live = false }
+    void act('provider:translateNotes', text, locale).then((result) => {
+      if (!live) return
+      if (result) setTranslated({ source: text, locale, text: result })
+      else setTranslationFailed(true)
+    }).catch(() => {
+      if (live) setTranslationFailed(true)
+    })
+    return () => { live = false }
+  }, [text, locale, hasPortuguese, act, translated?.source, translated?.locale])
 
   if (text === undefined) return <p className="nota versao__sem">{t.loadingNotes}</p>
   if (!text.trim()) return <p className="nota versao__sem">{t.noNotes}</p>
-  // whole notes are long: the button goes above them, not at the end
-  const language = split.pt && split.original && (
-    <button className="botao-texto botao-texto--colado link" onClick={() => setTrocado(!trocado)}>
+
+  const showingPortuguese = hasPortuguese && (locale === 'pt-BR' ? !showOriginal : showOriginal)
+  const showingOriginal = hasPortuguese ? !showingPortuguese : showOriginal || !translated || translated.source !== text || translated.locale !== locale
+  const shown = hasPortuguese
+    ? (showingPortuguese ? split.pt! : split.original)
+    : showingOriginal ? text : translated!.text
+  const canToggle = hasPortuguese || Boolean(translated && translated.source === text && translated.locale === locale)
+  const language = canToggle && (
+    <button className="botao-texto botao-texto--colado link" onClick={() => setShowOriginal(!showOriginal)}>
       <Languages size={16} strokeWidth={2} aria-hidden="true" />
-      {original ? t.inPortuguese : t.original}
+      {showingOriginal
+        ? (hasPortuguese ? t.inPortuguese : locale === 'pt-BR' ? 'Traduzido' : 'Translated')
+        : t.original}
     </button>
   )
   return (
     <div className="versao__notas">
       {!short && language}
+      {!hasPortuguese && !translated && !translationFailed && (
+        <p className="nota versao__sem">{locale === 'pt-BR' ? 'Traduzindo notas…' : 'Translating notes…'}</p>
+      )}
       <div className="versao__texto" data-short={short || undefined}>
         <Markdown text={shown} />
       </div>
+      {translationFailed && (
+        <p className="nota versao__sem">{locale === 'pt-BR' ? 'Tradução indisponível; exibindo o original.' : 'Translation unavailable; showing the original.'}</p>
+      )}
       {short && language}
     </div>
   )
