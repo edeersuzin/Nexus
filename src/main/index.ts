@@ -254,7 +254,8 @@ async function boot(): Promise<void> {
     if (url.protocol !== 'https:') throw new Error(t().portsConfig.main.httpsOnly)
     await shell.openExternal(url.toString())
   })
-  handle('provider:notes', (id) => providers.notes(str(id, 'provider')))\n  handle('provider:translateNotes', (notes, locale) => {
+  handle('provider:notes', (id) => providers.notes(str(id, 'provider')))
+  handle('provider:translateNotes', (notes, locale) => {
     if (typeof notes !== 'string' || !notes.trim() || notes.length > 30000) throw new Error('Invalid release notes')
     if (locale !== 'en' && locale !== 'pt-BR') throw new Error('Invalid translation language')
     return translateReleaseNotes(notes, locale)
