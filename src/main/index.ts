@@ -87,7 +87,7 @@ async function boot(): Promise<void> {
     providers: providers.getState(),
     ...localeState(),
     appUpdate: updater.getState(),
-    supportPopup: process.env.LAUNCHER_NO_SUPPORT_POPUP !== '1',
+    supportPopup: process.env.LAUNCHER_NO_SUPPORT_POPUP !== '1' && getPrefs().supportHiddenVersion !== updater.getState().current,
     closeOnPlay: getPrefs().closeOnPlay
   })
   // o próprio launcher: confere as releases do GitHub e troca os arquivos ao reiniciar
