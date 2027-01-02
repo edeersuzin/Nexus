@@ -38,15 +38,17 @@ function splitForTranslation(input: string, limit = 4500): string[] {
   const chunks: string[] = []
   let current = ''
   for (const line of input.split(/(?<=\n)/)) {
+    if (line.length > limit) {
+      if (current) chunks.push(current)
+      current = ''
+      for (let offset = 0; offset < line.length; offset += limit) chunks.push(line.slice(offset, offset + limit))
+      continue
+    }
     if (current.length + line.length > limit && current) {
       chunks.push(current)
       current = ''
     }
-    if (line.length > limit) {
-      for (let offset = 0; offset < line.length; offset += limit) chunks.push(line.slice(offset, offset + limit))
-    } else {
-      current += line
-    }
+    current += line
   }
   if (current) chunks.push(current)
   return chunks
