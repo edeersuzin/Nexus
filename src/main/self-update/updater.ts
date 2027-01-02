@@ -210,6 +210,7 @@ export class SelfUpdater {
       }
       this.checkedAt = Date.now()
       pick = pickUpdate(this.releases, this.current)
+      if (!pick && hasNewerStableRelease(this.releases, this.current)) this.retryAt = Date.now() + RETRY_MS
     } catch (err) {
       // a API recusou (o limite de 60 consultas por hora sem login é do computador todo, e os ports também
       // gastam): a página da release mais nova não gasta o limite e basta para achar a versão
