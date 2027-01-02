@@ -16,6 +16,8 @@ export interface IniEdit {
   set: Record<string, string>
   /** `text` only: the whole file content (accepts placeholders), e.g. a game-dir.txt holding just {game} */
   content?: string
+  /** step is skipped while this file or folder exists */
+  unless?: string
 }
 
 /** Um passo: executar .exe, .bat/.cmd ou .ps1 (`run`) ou, em setup/beforePlay, gravar um .ini, .json ou texto (`ini`/`json`/`text`). */
@@ -221,7 +223,7 @@ function parseActions(v: unknown, where: string, required: boolean): ProviderAct
   return actions
 }
 
-function parseIni(format: 'ini' | 'json', v: unknown, set: unknown, where: string): IniEdit {
+function parseIni(format: 'ini' | 'json', v: unknown, set: unknown, where: string, unless?: string): IniEdit {
   const file = str(v, `${where}.${format}`, true)!
   if (typeof set !== 'object' || set === null || Array.isArray(set) || Object.keys(set).length === 0)
     fail(`${where}.set`, t().portsConfig.config.iniSetObject)
@@ -229,7 +231,7 @@ function parseIni(format: 'ini' | 'json', v: unknown, set: unknown, where: strin
     if (!/^[A-Za-z0-9_.-]+$/.test(k)) fail(`${where}.set`, t().portsConfig.config.iniBadKey(k))
     if (typeof x !== 'string') fail(`${where}.set.${k}`, t().portsConfig.config.mustBeText)
   }
-  return { format, file, set: set as Record<string, string> }
+  return { format, file, set: set as Record<string, string>, ...(unless ? { unless } : {}) }
 }
 
 /** `{ "text": file, "content": "…" }`: writes the whole file, for a port that reads a bare value from it. */
@@ -253,13 +255,16 @@ function parseAction(v: unknown, where: string, allowIni: boolean): ProviderActi
     if (o.clancy !== 'series-x' && o.clancy !== 'series-s' && o.clancy !== 'ini') fail(`${where}.clancy`, m.clancyValue)
     clancy = o.clancy as ProviderAction['clancy']
   }
+  const unless = str(o.unless, `${where}.unless`, false)
+  if (unless !== null && o.ini === undefined && o.json === undefined && o.text === undefined)
+    fail(`${where}.unless`, 'unless só pode ser usado com ini, json ou text')
   const ini =
     o.ini !== undefined
-      ? parseIni('ini', o.ini, o.set, where)
+      ? parseIni('ini', o.ini, o.set, where, unless ?? undefined)
       : o.json !== undefined
-        ? parseIni('json', o.json, o.set, where)
+        ? parseIni('json', o.json, o.set, where, unless ?? undefined)
         : o.text !== undefined
-          ? parseText(o.text, o.content, where)
+          ? { ...parseText(o.text, o.content, where), ...(unless ? { unless } : {}) }
           : null
   // jogar como o Clancy: o executável padrão é o clancy.exe do pacote
   const run = ini ? '' : clancy && o.run === undefined ? '{port}/bin/clancy.exe' : str(o.run, `${where}.run`, true)!
@@ -460,7 +465,8 @@ export function expandAction(a: ProviderAction, ctx: TokenContext): ProviderActi
           format: a.ini.format,
           file: expandTokens(a.ini.file, ctx),
           set: Object.fromEntries(Object.entries(a.ini.set).map(([k, v]) => [k, expandTokens(v, ctx)])),
-          ...(a.ini.content !== undefined ? { content: expandTokens(a.ini.content, ctx) } : {})
+          ...(a.ini.content !== undefined ? { content: expandTokens(a.ini.content, ctx) } : {}),
+          ...(a.ini.unless !== undefined ? { unless: expandTokens(a.ini.unless, ctx) } : {})
         }
       : null,
     args: a.args.map((x) => expandTokens(x, ctx)),
