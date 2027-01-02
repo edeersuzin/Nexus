@@ -174,18 +174,24 @@ function useNovidades(list: ProviderInfo[]): [Novidade[], () => void] {
     const first = seen.current === null
     const prev = seen.current ?? {}
     const next: Record<string, string> = {}
+    const currentById = new Map<string, ProviderInfo>()
     const found: Novidade[] = []
     for (const p of list) {
+      currentById.set(p.id, p)
       if (!p.installed || !p.latestTag) continue
       next[p.id] = p.latestTag
-      if (!first && p.updateAvailable && prev[p.id] !== undefined && prev[p.id] !== p.latestTag) found.push({ id: p.id, name: p.name, tag: p.latestTag })
+      if (!first && p.updateAvailable && prev[p.id] !== undefined && prev[p.id] !== p.latestTag) {
+        found.push({ id: p.id, name: p.name, tag: p.latestTag })
+      }
     }
     seen.current = next
-    if (found.length) setNovas((old) => [...old.filter((o) => !found.some((f) => f.id === o.id)), ...found])
-    // instalou ou atualizou: o aviso daquele port sai
+
+    // Atualiza os avisos em uma única passagem e sem dois agendamentos de estado.
     setNovas((old) => {
-      const keep = old.filter((o) => list.find((p) => p.id === o.id)?.updateAvailable)
-      return keep.length === old.length ? old : keep
+      const keep = old.filter((item) => currentById.get(item.id)?.updateAvailable)
+      if (!found.length) return keep.length === old.length ? old : keep
+      const replaced = new Set(found.map((item) => item.id))
+      return [...keep.filter((item) => !replaced.has(item.id)), ...found]
     })
   }, [list])
   return [novas, () => setNovas([])]
@@ -216,11 +222,16 @@ function Indice({ state, current }: { state: LauncherState; current: ProviderInf
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const counts = {
-    todos: list.length,
-    instalados: list.filter((p) => p.installed).length,
-    atualizar: list.filter((p) => p.installed && p.updateAvailable).length
-  }
+  const counts = useMemo(() => {
+    let instalados = 0
+    let atualizar = 0
+    for (const p of list) {
+      if (!p.installed) continue
+      instalados++
+      if (p.updateAvailable) atualizar++
+    }
+    return { todos: list.length, instalados, atualizar }
+  }, [list])
   const shown = useMemo(() => {
     const q = norm(query.trim())
     const ordered = [...list.filter((p) => p.installed), ...list.filter((p) => !p.installed)]
