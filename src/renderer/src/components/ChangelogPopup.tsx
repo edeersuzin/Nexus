@@ -1,5 +1,4 @@
-import { useEffect, useRef } from 'react'
-import React from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowDownToLine, Check, Gamepad2, Gauge, HardDrive, Palette, RefreshCw, ShieldCheck, X } from 'lucide-react'
 
 const groups = [
