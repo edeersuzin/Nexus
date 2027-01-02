@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
-import { useT } from '../store/launcher'
+import { useLauncher, useT } from '../store/launcher'
 
 /** Convite para apoiar o projeto: abre uma vez por abertura do launcher e fecha por Esc, X ou "Agora não". */
 export function SupportPopup(): React.JSX.Element | null {
+  const act = useLauncher((s) => s.act)
   const [open, setOpen] = useState(true)
   const ctaRef = useRef<HTMLButtonElement>(null)
   const t = useT()
@@ -38,7 +39,10 @@ export function SupportPopup(): React.JSX.Element | null {
           >
             {t.launcher.supportLink}
           </button>
-          <button className="botao-texto" onClick={() => setOpen(false)}>
+          <button className="botao-texto" onClick={() => {
+              setOpen(false)
+              void act('settings:setSupportHidden', true)
+            }}>
             {t.launcher.supportLater}
           </button>
         </div>
