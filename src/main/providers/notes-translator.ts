@@ -22,7 +22,7 @@ async function loadCache(): Promise<Cache> {
 /** Keeps code, commands and URLs byte-for-byte intact while translating the surrounding Markdown. */
 function protectTechnicalText(input: string): { text: string; count: number; restore: (value: string) => string } {
   const saved: string[] = []
-  const text = input.replace(/```[\s\S]*?```|`[^`\n]+`|https?:\/\/[^\s)<>]+/g, (match) => {
+  const text = input.replace(/```[\s\S]*?```|`[^`\n]+`|https?:\/\/[^\s)<>]+|\b[A-Z][A-Z0-9._-]{1,}\b|\b[\w.-]+\.(?:exe|dll|ini|cfg|json|zip|7z|bat|cmd)\b|\bv?\d+\.\d+(?:\.\d+){0,3}\b|--?[\w-]+/g, (match) => {
     const token = `ZXQKEEP${saved.length}QXZ`
     saved.push(match)
     return token
