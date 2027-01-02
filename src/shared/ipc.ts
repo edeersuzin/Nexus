@@ -534,7 +534,7 @@ export interface InvokeMap {
   'provider:watch': { args: [on: boolean]; ret: void }
   'provider:setPrerelease': { args: [show: boolean]; ret: void }
   /** changelog das versões do provider (mais nova primeiro); consulta o GitHub se ainda não tiver */
-  'provider:notes': { args: [id: string]; ret: ReleaseNote[] }
+  'provider:notes': { args: [id: string]; ret: ReleaseNote[] }\n  /** translates release notes into the selected launcher language */\n  'provider:translateNotes': { args: [notes: string, locale: Locale]; ret: string }
   /** abre no navegador a página da release (tag) ou do repositório (null); só github.com */
   'provider:openPage': { args: [id: string, tag: string | null]; ret: void }
   /** link de um changelog: abre no navegador do sistema, só https */
@@ -620,7 +620,7 @@ export const INVOKE_CHANNELS: readonly InvokeChannel[] = [
   'provider:check',
   'provider:watch',
   'provider:setPrerelease',
-  'provider:notes',
+  'provider:notes',\n  'provider:translateNotes',
   'provider:openPage',
   'shell:openLink',
   'ports:chooseDir',
