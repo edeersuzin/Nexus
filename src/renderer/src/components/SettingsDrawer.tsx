@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { FolderOpen, Unlink, X } from 'lucide-react'
+import { ExternalLink, FolderOpen, Unlink, X } from 'lucide-react'
 import { isLocalePref, LOCALES } from '@shared/i18n'
 import type { LauncherState } from '@shared/ipc'
 import { useLauncher, useT } from '../store/launcher'
