@@ -942,6 +942,26 @@
           ]
         }
       ]
+    },
+    {
+      "id": "wingvin",
+      "name": "WingVIn",
+      "description": {
+        "en": "Windows port of PengVIn for AMD Radeon RDNA 2, 3 and 4 GPUs. Requires Windows 10 22H2 or Windows 11, an AVX2-capable CPU, Resizable BAR (Smart Access Memory) enabled, and a recent AMD Adrenalin driver. NVIDIA GPUs are not supported. Configure the game folder in WingVIn's own launcher.",
+        "pt-BR": "Port do PengVIn para Windows, feito para placas AMD Radeon RDNA 2, 3 e 4. Requer Windows 10 22H2 ou Windows 11, processador com AVX2, Resizable BAR (Smart Access Memory) ativado e driver AMD Adrenalin recente. Placas NVIDIA não são compatíveis. Configure a pasta do jogo no próprio launcher do WingVIn."
+      },
+      "repo": "https://git.gtahub.st/wingvindev/WingVIn",
+      "gpu": "amd",
+      "asset": "WingVIn-windows-x64.zip",
+      "play": [
+        {
+          "label": {
+            "en": "WingVIn Launcher",
+            "pt-BR": "Launcher do WingVIn"
+          },
+          "run": "{port}/WingVIn.exe"
+        }
+      ]
     }
   ]
 }
