@@ -603,6 +603,7 @@ export const INVOKE_CHANNELS: readonly InvokeChannel[] = [
   'settings:setLocale',
   'settings:setCloseOnPlay',
   'settings:setSupportHidden',
+  'settings:setSupportDisabled',
   'servers:list',
   'servers:join',
   'servers:openPage',
