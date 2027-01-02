@@ -342,7 +342,7 @@ async function boot(): Promise<void> {
     if (getPrefs().closeOnPlay) app.quit()
     else win?.minimize()
   })
-  handle('servers:openPage', (mod, page) => servers.openPage(str(mod, 'multiplayer') as import('../shared/ipc').MultiplayerId, page === 'download' ? 'download' : 'site'))
+  handle('servers:openPage', (mod, page) => servers.openPage(str(mod, 'multiplayer'), page === 'download' ? 'download' : 'site'))
 
   handle('settings:setCloseOnPlay', (on) => {
     if (typeof on !== 'boolean') throw new Error('invalid option')
