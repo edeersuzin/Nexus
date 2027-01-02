@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ExternalLink, Play, RefreshCw, Search } from 'lucide-react'
 import { formatAgo, formatNumber } from '@shared/format'
 import type { GameServer, Multiplayer, MultiplayerId, ServerList } from '@shared/ipc'
-import { norm } from '../lib/search'
 import { useLauncher, useT } from '../store/launcher'
 
 /*
@@ -10,7 +9,7 @@ import { useLauncher, useT } from '../store/launcher'
  * The lists are asked for when the screen opens and by the refresh button, never in the background.
  */
 
-type Filter = 'all' | 'playing'
+const norm = (value: string): string => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase()\n\ntype Filter = 'all' | 'playing'
 
 function ServerIcon({ name, size }: { name: string; size: number }): React.JSX.Element {
   // the first letter or digit: many names start with a tag in brackets
