@@ -82,13 +82,19 @@ async function boot(): Promise<void> {
   initLocale()
   initPrefs()
 
+  // Decide uma única vez ao iniciar, como no Ignite: marcar a caixa salva a preferência,
+  // mas não altera a visibilidade do popup que já está aberto nesta sessão.
+  const showSupportPopup = process.env.LAUNCHER_NO_SUPPORT_POPUP !== '1' &&
+    !getPrefs().supportPopupDisabled &&
+    getPrefs().supportHiddenVersion !== null && getPrefs().supportHiddenVersion !== updater.getState().current
+
   // o jogo e os providers têm gerenciadores próprios; o renderer recebe um estado só
   const fullState = (game: GameState = manager.getState()): LauncherState => ({
     ...game,
     providers: providers.getState(),
     ...localeState(),
     appUpdate: updater.getState(),
-    supportPopup: process.env.LAUNCHER_NO_SUPPORT_POPUP !== '1' && !getPrefs().supportPopupDisabled && getPrefs().supportHiddenVersion !== updater.getState().current,
+    supportPopup: showSupportPopup,
     supportPopupDisabled: getPrefs().supportPopupDisabled,
     closeOnPlay: getPrefs().closeOnPlay
   })
