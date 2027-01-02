@@ -952,6 +952,7 @@
       },
       "repo": "https://git.gtahub.st/wingvindev/WingVIn",
       "gpu": "amd",
+      "showWhenIncompatible": true,
       "asset": "WingVIn-windows-x64.zip",
       "play": [
         {
