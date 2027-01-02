@@ -65,6 +65,7 @@ The NEXUS catalog is provider-based. The entries below reflect the ports current
 | **Darner** | NVIDIA GTX 16 / RTX, AMD RX 6000+, Intel Arc | Single-program port with DLSS, FSR, XeSS frame generation, and ray tracing options. | [TrustNo1/Darner](https://git.gtahub.st/TrustNo1/Darner) |
 | **Tequila** | NVIDIA RTX | VODKA-based port focused on image quality and consistent frame pacing. | [recompdev/tequila](https://github.com/recompdev/tequila) |
 | **VODKA Continued** | NVIDIA RTX; AMD RX 6000+ experimental | Continuation of VODKA with reduced memory usage and a new launcher. Shares saves and settings with VODKA. | [ClemEsBot1/vodka-continued](https://git.gtahub.st/ClemEsBot1/vodka-continued) |
+| **WingVIn** | AMD Radeon RDNA 2 / 3 / 4 | Windows port of PengVIn, with its own launcher, settings, saves, and shader storage. Requires AVX2 and Resizable BAR; NVIDIA is not supported. | [wingvindev/WingVIn](https://git.gtahub.st/wingvindev/WingVIn) |
 | **Suspect** | NVIDIA GTX 16 / RTX, AMD RX 6000+, Intel Arc | Launcher with two engines: Suspect Native (NVIDIA, AMD, and Intel) and Suspect Classic (NVIDIA only). Install the desired engine from its Library → Versions page. | [DKSus17/Suspect](https://github.com/DKSus17/Suspect) |
 
 Port availability, supported hardware, and release status may change as their respective maintainers publish updates. NEXUS retrieves versions directly from each provider's configured repository; the projects and their files remain the property of their respective authors.
