@@ -735,7 +735,8 @@
           },
           "run": "{port}/vodka-continued-launcher.exe"
         }
-      ]
+      ],
+      "devPick": true
     },
     {
       "id": "suspect",
