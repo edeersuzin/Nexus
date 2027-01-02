@@ -18,7 +18,7 @@ export function SupportPopup(): React.JSX.Element | null {
     if (!open) return
     ctaRef.current?.focus()
     const onKey = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') dismiss()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -28,7 +28,7 @@ export function SupportPopup(): React.JSX.Element | null {
   return (
     <div className="popup-escrim" onClick={dismiss}>
       <div className="popup" role="dialog" aria-modal="true" aria-labelledby="popup-titulo" onClick={(e) => e.stopPropagation()}>
-        <button className="botao-janela popup__fechar" aria-label={t.launcher.supportLater} onClick={() => setOpen(false)}>
+        <button className="botao-janela popup__fechar" aria-label={t.launcher.supportLater} onClick={dismiss}>
           <X size={16} strokeWidth={1.75} />
         </button>
         <h2 id="popup-titulo" className="gaveta__titulo">
