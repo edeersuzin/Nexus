@@ -1,6 +1,6 @@
 /**
  * Servers screen: the public servers of the multiplayer mods, and the link that opens the mod on one of them.
- * Nothing is fetched until the screen is opened, and Ignite neither downloads nor installs any of the mods.
+ * Nothing is fetched until the screen is opened, and NEXUS neither downloads nor installs any of the mods.
  */
 import { execFile } from 'node:child_process'
 import { existsSync } from 'node:fs'
