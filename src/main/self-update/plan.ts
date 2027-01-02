@@ -83,16 +83,23 @@ export interface UpdatePick {
  * atualiza sozinho para versão publicada como estável.
  */
 export function pickUpdate(releases: ReleaseInfo[], current: string): UpdatePick | null {
-  let best: UpdatePick | null = null
+  // Primeiro escolhe a release estável mais nova, mesmo que seus assets ainda estejam sendo enviados.
+  // Nunca instala uma versão intermediária só porque o pacote da versão mais recente ainda não apareceu.
+  let latest: { release: ReleaseInfo; version: string } | null = null
   for (const release of releases) {
     if (release.prerelease) continue
     const version = release.tag.replace(/^v\.?/i, '')
     if (!parseVersion(version) || compareVersions(version, current) <= 0) continue
-    if (best && compareVersions(version, best.version) <= 0) continue
-    const asset = release.assets.find((a) => matchAsset(UPDATE_ASSET, a.name))
-    if (asset) best = { release, version, asset }
+    if (!latest || compareVersions(version, latest.version) > 0) latest = { release, version }
   }
-  return best
+  if (!latest) return null
+  const asset = latest.release.assets.find((a) => matchAsset(UPDATE_ASSET, a.name))
+  return asset ? { release: latest.release, version: latest.version, asset } : null
+}
+
+/** Há uma release estável mais nova, mas o pacote do launcher ainda não foi publicado. */
+export function hasNewerStableRelease(releases: ReleaseInfo[], current: string): boolean {
+  return releases.some((release) => !release.prerelease && compareVersions(release.tag.replace(/^v\\.?/i, ''), current) > 0 && !!parseVersion(release.tag.replace(/^v\\.?/i, '')))
 }
 
 /**
