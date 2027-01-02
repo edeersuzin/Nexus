@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
+import React from 'react'
 import { ArrowDownToLine, Check, Gamepad2, Gauge, HardDrive, Palette, RefreshCw, ShieldCheck, X } from 'lucide-react'
-
-const STORAGE_KEY = 'nexus-changelog-seen'
 
 const groups = [
   {
@@ -57,16 +56,10 @@ const groups = [
 ]
 
 export function ChangelogPopup({ version, from, changelogs }: { version: string; from: string; changelogs: { version: string; notes: string }[] }): React.JSX.Element | null {
-  const key = `${STORAGE_KEY}:${from}:${version}`
-  const [open, setOpen] = useState(() => {
-    try { return localStorage.getItem(key) !== '1' } catch { return true }
-  })
   const closeRef = useRef<HTMLButtonElement>(null)
+  const [open, setOpen] = React.useState(true)
 
-  const close = (): void => {
-    try { localStorage.setItem(key, '1') } catch { /* storage may be unavailable */ }
-    setOpen(false)
-  }
+  const close = (): void => setOpen(false)
 
   useEffect(() => {
     if (!open) return
