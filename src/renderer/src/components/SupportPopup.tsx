@@ -11,7 +11,6 @@ export function SupportPopup(): React.JSX.Element | null {
   const t = useT()
   const dismiss = (): void => {
     setOpen(false)
-    if (disablePermanently) void act('settings:setSupportDisabled', true)
   }
 
   useEffect(() => {
@@ -37,7 +36,11 @@ export function SupportPopup(): React.JSX.Element | null {
         <p className="popup__texto">{t.launcher.supportBody}</p>
         <p className="nota popup__aviso">{t.launcher.disclaimer}</p>
         <label className="caixa popup__nao-mostrar">
-          <input type="checkbox" checked={disablePermanently} onChange={(e) => setDisablePermanently(e.target.checked)} />
+          <input type="checkbox" checked={disablePermanently} onChange={(e) => {
+            const checked = e.target.checked
+            setDisablePermanently(checked)
+            void act('settings:setSupportDisabled', checked)
+          }} />
           {t.launcher.supportNeverShow}
         </label>
         <div className="popup__acoes">
@@ -50,8 +53,7 @@ export function SupportPopup(): React.JSX.Element | null {
           </button>
           <button className="botao-texto" onClick={() => {
               setOpen(false)
-              if (disablePermanently) void act('settings:setSupportDisabled', true)
-              else void act('settings:setSupportHidden', true)
+              if (!disablePermanently) void act('settings:setSupportHidden', true)
             }}>
             {t.launcher.supportLater}
           </button>
