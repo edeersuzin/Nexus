@@ -29,6 +29,7 @@ function protectTechnicalText(input: string): { text: string; restore: (value: s
   })
   return {
     text,
+    count: saved.length,
     restore: (value) => value.replace(/ZXQKEEP(\d+)QXZ/g, (token, index: string) => saved[Number(index)] ?? token)
   }
 }
@@ -78,7 +79,9 @@ async function translatePart(input: string, target: Locale): Promise<string> {
 async function googleTranslate(input: string, target: Locale): Promise<string> {
   const protectedText = protectTechnicalText(input)
   const chunks = splitForTranslation(protectedText.text)
-  const translated = (await Promise.all(chunks.map((chunk) => translatePart(chunk, target)))).join('')
+  const translatedParts: string[] = []
+  for (const chunk of chunks) translatedParts.push(await translatePart(chunk, target))
+  const translated = translatedParts.join('')
   // If the service alters a protected marker, fail safely instead of corrupting code or links.
   for (let i = 0; i < protectedText.count; i++) {
     if (!translated.includes(`ZXQKEEP${i}QXZ`)) throw new Error('Google Translate changed a protected technical marker')
