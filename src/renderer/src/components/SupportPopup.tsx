@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { useState } from 'react'
 import { X } from 'lucide-react'
 import { useLauncher, useT } from '../store/launcher'
 
@@ -10,6 +9,10 @@ export function SupportPopup(): React.JSX.Element | null {
   const [disablePermanently, setDisablePermanently] = useState(false)
   const ctaRef = useRef<HTMLButtonElement>(null)
   const t = useT()
+  const dismiss = (): void => {
+    setOpen(false)
+    if (disablePermanently) void act('settings:setSupportDisabled', true)
+  }
 
   useEffect(() => {
     if (!open) return
@@ -23,7 +26,7 @@ export function SupportPopup(): React.JSX.Element | null {
 
   if (!open) return null
   return (
-    <div className="popup-escrim" onClick={() => setOpen(false)}>
+    <div className="popup-escrim" onClick={dismiss}>
       <div className="popup" role="dialog" aria-modal="true" aria-labelledby="popup-titulo" onClick={(e) => e.stopPropagation()}>
         <button className="botao-janela popup__fechar" aria-label={t.launcher.supportLater} onClick={() => setOpen(false)}>
           <X size={16} strokeWidth={1.75} />
@@ -41,7 +44,7 @@ export function SupportPopup(): React.JSX.Element | null {
           <button
             ref={ctaRef}
             className="cta"
-            onClick={() => setOpen(false)}
+            onClick={dismiss}
           >
             {t.launcher.supportLink}
           </button>
