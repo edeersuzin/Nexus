@@ -11,7 +11,7 @@
  * recusando, para testar o caminho pela página da release.
  */
 import { spawn } from 'node:child_process'
-import { accessSync, constants, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { accessSync, constants, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { mkdir, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { app } from 'electron'
@@ -89,6 +89,31 @@ export class SelfUpdater {
     return join(app.getPath('userData'), 'update')
   }
 
+  /** Histórico persistente: a API pode limitar consultas logo após o launcher reiniciar. */
+  private get releaseHistoryFile(): string {
+    return join(this.dir, 'release-history.json')
+  }
+
+  private loadReleaseHistory(): void {
+    try {
+      const cached = JSON.parse(readFileSync(this.releaseHistoryFile, 'utf8')) as ReleaseInfo[]
+      if (Array.isArray(cached) && cached.every((r) => r && typeof r.tag === 'string' && typeof r.notes === 'string' && Array.isArray(r.assets))) {
+        this.releases = cached
+      }
+    } catch {
+      // Primeiro uso ou cache inválido: a consulta à API tentará preencher o histórico.
+    }
+  }
+
+  private saveReleaseHistory(): void {
+    try {
+      mkdirSync(this.dir, { recursive: true })
+      writeFileSync(this.releaseHistoryFile, JSON.stringify(this.releases))
+    } catch {
+      // O cache é auxiliar; uma falha ao gravá-lo não deve impedir a atualização.
+    }
+  }
+
   /** Pasta do launcher que recebe os arquivos novos. */
   private get target(): string {
     return dev('LAUNCHER_SELF_DIR') || launcherDir()
@@ -125,6 +150,7 @@ export class SelfUpdater {
   /** Lê o resultado da última troca de arquivos e o pacote já baixado; agenda as consultas. */
   init(): void {
     if (!this.enabled) return
+    this.loadReleaseHistory()
     const resultFile = join(this.dir, 'result.json')
     if (existsSync(resultFile)) {
       const r = parseApplyResult(readFileSync(resultFile, 'utf8'))
@@ -180,6 +206,7 @@ export class SelfUpdater {
       if (!r.notModified) {
         this.etag = r.etag
         this.releases = r.releases
+        this.saveReleaseHistory()
       }
       this.checkedAt = Date.now()
       pick = pickUpdate(this.releases, this.current)
